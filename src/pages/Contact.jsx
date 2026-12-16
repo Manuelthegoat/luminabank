@@ -71,7 +71,7 @@ export default function Contact() {
 
             {sent ? (
               <div className="alert alert--success">
-                Thanks, {form.name || 'friend'}! Your message has been received. This contact form is part of a demo project — submissions are not sent or stored.
+                Thanks, {form.name || 'friend'}! Your message has been received..
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="contactx__form">

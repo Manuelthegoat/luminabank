@@ -53,7 +53,7 @@ const SOLUTIONS = [
 
 const FAQS = [
   { q: 'Can I set individual spending caps for each employee card?', a: 'Yes. In Business Online Banking, owners and authorized admins can set a custom daily or monthly spending cap per employee card, restrict merchant categories, and lock or unlock any card instantly.' },
-  { q: 'Are business debit card transactions covered by fraud protection?', a: 'All business debit cards carry Visa® Zero Liability* protection, so you are not held responsible for unauthorized transactions that are reported promptly. Illustrative for this demo bank.' },
+  { q: 'Are business debit card transactions covered by fraud protection?', a: 'All business debit cards carry Visa® Zero Liability* protection, so you are not held responsible for unauthorized transactions that are reported promptly.' },
 ]
 
 export default function BusinessDebitCards() {

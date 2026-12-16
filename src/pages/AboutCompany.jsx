@@ -40,8 +40,8 @@ const EXPLORE = [
 ]
 
 const FAQS = [
-  { q: "What is Lumina Bank's stock ticker symbol?", a: 'In this demo, Lumina Bank is depicted as a publicly traded company under the illustrative ticker NASDAQ: LMNA. Lumina Bank is a fictional bank created for an academic project and is not a real listed company.' },
-  { q: "Where is Lumina Bank's corporate headquarters?", a: 'Lumina Bank is depicted as headquartered in Downtown Los Angeles, with banking centers and regional offices across Southern California, the San Francisco Bay Area, New York City, and Greater Houston. These locations are illustrative for this demo.' },
+  { q: "What is Lumina Bank's stock ticker symbol?", a: 'NASDAQ: LMNA' },
+  { q: "Where is Lumina Bank's corporate headquarters?", a: 'Lumina Bank is depicted as headquartered in Downtown Los Angeles, with banking centers and regional offices across Southern California, the San Francisco Bay Area, New York City, and Greater Houston.' },
 ]
 
 export default function AboutCompany() {

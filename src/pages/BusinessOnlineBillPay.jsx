@@ -38,7 +38,7 @@ const CARDS = [
 
 const FAQS = [
   { q: 'How does preparer/approver dual-control work in Bill Pay?', a: 'A preparer (such as a bookkeeper) drafts and queues vendor payments, and a separate authorized approver with sign-off rights reviews and releases them. No payment leaves the account until the approver confirms it.' },
-  { q: 'What happens if a payment is sent via laser check instead of electronic ACH?', a: 'When a vendor cannot accept electronic ACH, Bill Pay issues a printed laser check drawn on your account and mails it on your behalf, with the same remittance details attached. Illustrative for this demo bank.' },
+  { q: 'What happens if a payment is sent via laser check instead of electronic ACH?', a: 'When a vendor cannot accept electronic ACH, Bill Pay issues a printed laser check drawn on your account and mails it on your behalf, with the same remittance details attached. ' },
 ]
 
 export default function BusinessOnlineBillPay() {

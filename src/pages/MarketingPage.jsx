@@ -90,9 +90,9 @@ export default function MarketingPage() {
             {(content.sections?.length
               ? content.sections
               : [
-                  { heading: 'Overview', text: `${meta.label} for Lumina Bank (demo). Replace this with your project's policy text.` },
-                  { heading: 'Information we reference', text: 'As a demo, Lumina Bank stores only the account data you create while testing the app. No real personal or financial data is collected.' },
-                  { heading: 'Contact', text: 'Questions about this demo can be directed to the support address in the footer.' },
+                  { heading: 'Overview', text: `${meta.label} for Lumina Bank. Replace this with your project's policy text.` },
+                  { heading: 'Information we reference', text: 'Lumina Bank stores only the account data you create while testing the app. No real personal or financial data is collected.' },
+                  { heading: 'Contact', text: 'Questions about this app can be directed to the support address in the footer.' },
                 ]
             ).map((s) => (
               <section key={s.heading}>

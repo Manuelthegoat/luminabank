@@ -110,7 +110,7 @@ export default function ExpandedInsurance() {
             </div>
           ))}
         </div>
-        <p className="fdic__fineprint">* Combined protection cap reflects the maximum aggregate FDIC coverage available through network placement. Illustrative figures for a demo bank.</p>
+        <p className="fdic__fineprint">* Combined protection cap reflects the maximum aggregate FDIC coverage available through network placement.</p>
       </section>
 
       {/* FAQs */}

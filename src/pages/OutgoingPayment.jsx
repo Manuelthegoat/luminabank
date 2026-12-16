@@ -35,7 +35,7 @@ export default function OutgoingPayment({ title, intro, fields = [], descBuilder
     setBusy(true)
     try {
       await debitAccount({ accountId, amount, description: descBuilder(values) })
-      setSuccess(`${formatCurrency(amount)} sent successfully (demo).`)
+      setSuccess(`${formatCurrency(amount)} sent successfully.`)
       setAmount('')
       setValues({})
       await reload()

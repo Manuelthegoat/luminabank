@@ -21,7 +21,7 @@ const KEYS = [
 
 const FAQS = [
   { q: 'How do I obtain my business Telebanking PIN?', a: 'Your Master Administrator can request a Telebanking PIN through Business Online Banking or by contacting your Treasury Management officer. The PIN is paired with your Commercial Tax ID for secure voice authentication.' },
-  { q: 'Is there any fee for using Business Telephone Banking?', a: 'Automated self-service calls (balances, transaction verification, loan payoffs) are free. Fees may apply to certain assisted services via a live specialist. Illustrative for this demo bank.' },
+  { q: 'Is there any fee for using Business Telephone Banking?', a: 'Automated self-service calls (balances, transaction verification, loan payoffs) are free. Fees may apply to certain assisted services via a live specialist. ' },
 ]
 
 export default function BusinessTelephoneBanking() {

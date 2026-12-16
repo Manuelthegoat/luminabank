@@ -1,6 +1,6 @@
 // Content for every marketing page. Key pages are authored explicitly; any page
 // without an entry falls back to sensible, category-based content so no route is
-// ever empty. Content is original to the Lumina Bank demo.
+// ever empty. Content is original to the Lumina Bank.
 
 const IMG = {
   accounts: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=80',
@@ -291,7 +291,7 @@ const overrides = {
   '/popular-links/routing-number': {
     lead: "Our routing number is used for direct deposit, wires, and automatic payments.",
     sections: [
-      { heading: 'Lumina Bank routing number', text: 'Demo routing number: 123456789 (illustrative only — Lumina Bank is a fictional bank and this number cannot be used for real transactions).' },
+      { heading: 'Lumina Bank routing number', text: 'Routing number: 123456789.' },
       { heading: 'When you need it', text: 'Use your routing number together with your account number to set up direct deposit, ACH transfers, and wire transfers.' },
     ],
   },
@@ -322,7 +322,7 @@ const overrides = {
   '/about-us/chairmans-message': {
     lead: "A message from our Chairman on our mission and commitment to you.",
     sections: [
-      { heading: "Chairman's Message", text: 'Thank you for choosing Lumina Bank. Our commitment is simple: treat every customer like a neighbor, invest in our community, and earn your trust every day. (Illustrative content for a demo project.)' },
+      { heading: "Chairman's Message", text: 'Thank you for choosing Lumina Bank. Our commitment is simple: treat every customer like a neighbor, invest in our community, and earn your trust every day.' },
     ],
   },
 }

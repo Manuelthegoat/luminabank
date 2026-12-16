@@ -40,7 +40,7 @@ export default function Messages() {
               <h2>{open.subject}</h2>
               <div className="msg__from">{open.from} · {formatDate(open.date)}</div>
               <p>{open.preview}</p>
-              <p className="muted">This is a demo secure message. Replies are not sent anywhere.</p>
+              <p className="muted">This is a secure message.</p>
             </>
           ) : (
             <p className="muted">Select a message to read it.</p>

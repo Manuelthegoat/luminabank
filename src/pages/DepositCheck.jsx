@@ -74,7 +74,7 @@ export default function DepositCheck() {
         amount,
         description: `Mobile check deposit${checkNumber ? ` #${checkNumber}` : ''}${payerBank ? ` — ${payerBank}` : ''}`,
       })
-      setSuccess(`Check for ${formatCurrency(amount)} submitted and credited (demo).`)
+      setSuccess(`Check for ${formatCurrency(amount)} submitted and credited.`)
       setAmount('')
       setCheckNumber('')
       setPayerBank('')

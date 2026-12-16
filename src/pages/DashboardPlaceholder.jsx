@@ -14,7 +14,7 @@ export default function DashboardPlaceholder({ title, blurb }) {
         </div>
         <h2>{title} is coming soon</h2>
         <p className="muted">
-          {blurb || `The ${title} feature isn't wired up in this demo yet.`}
+          {blurb || `The ${title} feature isn't wired up.`}
         </p>
         <div className="ph__actions">
           <Link to="/app" className="btn btn--primary">Back to Dashboard</Link>

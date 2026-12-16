@@ -37,7 +37,7 @@ const CARDS = [
 
 const FAQS = [
   { q: 'Can multiple corporate users log into the app with different permission levels?', a: 'Yes. Each corporate user is provisioned with role-based permissions in Business Online Banking — for example initiators, approvers, and view-only roles — and those same entitlements carry over to the mobile app.' },
-  { q: 'What are the commercial Mobile Remote Deposit (mRDC) limits?', a: 'Commercial accounts receive higher daily and monthly mRDC limits than personal accounts, with multi-check batch deposit support. Specific limits are set per relationship and are illustrative in this demo.' },
+  { q: 'What are the commercial Mobile Remote Deposit (mRDC) limits?', a: 'Commercial accounts receive higher daily and monthly mRDC limits than personal accounts, with multi-check batch deposit support. Specific limits are set per relationship.' },
 ]
 
 export default function BusinessMobileBanking() {

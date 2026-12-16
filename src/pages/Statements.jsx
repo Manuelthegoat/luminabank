@@ -92,7 +92,7 @@ export default function Statements() {
         .note{margin-top:30px;font-size:11px;color:#8a97a5;}
       </style></head><body>
       <div class="head">
-        <div class="brand">Lumina Bank<small>Member FDIC · Demo statement</small></div>
+        <div class="brand">Lumina Bank<small>Member FDIC</small></div>
         <div style="text-align:right"><h1>Account Statement</h1>
           <div class="meta">${account.name} ····${String(account.account_number).slice(-4)}<br>
           ${formatDate(statement.start.toISOString())} – ${formatDate(statement.end.toISOString())}</div></div>
