@@ -1,0 +1,181 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { ensureSeedAccounts, getTransactions } from '../lib/bank'
+import { formatCurrency, formatDate } from '../lib/format'
+
+const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }
+const I = {
+  checking: <svg width="20" height="20" viewBox="0 0 24 24" {...s}><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>,
+  savings: <svg width="20" height="20" viewBox="0 0 24 24" {...s}><path d="M19 11a7 7 0 0 0-7-5 7 7 0 0 0-7 7c0 1.9.8 3.6 2 4.8V21h3v-2h4v2h3v-3.2c.7-.7 1.2-1.5 1.5-2.4H21v-4h-2Z" /></svg>,
+  loan: <svg width="20" height="20" viewBox="0 0 24 24" {...s}><line x1="3" y1="22" x2="21" y2="22" /><polygon points="12 2 20 7 4 7" /><line x1="6" y1="18" x2="6" y2="11" /><line x1="12" y1="18" x2="12" y2="11" /><line x1="18" y1="18" x2="18" y2="11" /></svg>,
+  copy: <svg width="14" height="14" viewBox="0 0 24 24" {...s}><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>,
+  eye: <svg width="16" height="16" viewBox="0 0 24 24" {...s}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" /><circle cx="12" cy="12" r="3" /></svg>,
+  transfer: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>,
+  deposit: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><path d="M12 3v12" /><polyline points="7 10 12 15 17 10" /><path d="M5 21h14" /></svg>,
+  bill: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z" /><line x1="9" y1="7" x2="15" y2="7" /><line x1="9" y1="11" x2="15" y2="11" /></svg>,
+  person: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+  message: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>,
+  card: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>,
+  info: <svg width="22" height="22" viewBox="0 0 24 24" {...s}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>,
+  search: <svg width="18" height="18" viewBox="0 0 24 24" {...s}><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>,
+  dots: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg>,
+}
+
+const actions = [
+  { to: '/app/wire', label: 'Transfer', icon: I.transfer },
+  { to: '/app/fund', label: 'Deposit', icon: I.deposit },
+  { to: '/app/bill-pay', label: 'Pay a bill', icon: I.bill },
+  { to: '/app/domestic-wire', label: 'Pay a person', icon: I.person },
+  { to: '/app/support', label: 'Message', icon: I.message },
+]
+
+function acctIcon(type) {
+  if (type === 'savings') return I.savings
+  if (type === 'loan') return I.loan
+  return I.checking
+}
+
+
+export default function Overview() {
+  const { user } = useAuth()
+  const [accounts, setAccounts] = useState([])
+  const [tx, setTx] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [hidden, setHidden] = useState(false)
+  const [copied, setCopied] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    async function load() {
+      try {
+        const accts = await ensureSeedAccounts(user)
+        const t = await getTransactions(8)
+        if (!active) return
+        setAccounts(accts)
+        setTx(t)
+      } catch (err) {
+        if (active) setError(err.message)
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+    load()
+    return () => { active = false }
+  }, [user])
+
+  function copyNum(num) {
+    navigator.clipboard?.writeText(num)
+    setCopied(num)
+    setTimeout(() => setCopied(null), 1500)
+  }
+
+  if (loading) return <div className="loading">Loading your dashboard…</div>
+  if (error) return <div className="alert alert--error">{error}</div>
+
+  const firstName = (user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'there').split(' ')[0]
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+
+  return (
+    <div className="ov">
+      <section className="ov__banner">
+        <div className="ov__banner-head">
+          <div>
+            <div className="ov__date">{today}</div>
+            <h1>Hi, {firstName} <span className="ov__status">ACTIVE</span></h1>
+          </div>
+          <button className="ov__hide" onClick={() => setHidden((h) => !h)}>
+            {I.eye} {hidden ? 'Show' : 'Hide'}
+          </button>
+        </div>
+
+        <div className="ov__accounts">
+          {accounts.map((a) => (
+            <div key={a.id} className="ov__acct">
+              <div className="ov__acct-row">
+                <span className="ov__acct-name">{acctIcon(a.type)} {a.name}</span>
+                <span className="ov__acct-bal">{hidden ? '••••••' : formatCurrency(a.balance)}</span>
+              </div>
+              <div className="ov__acct-sub">
+                <button className="ov__copy" onClick={() => copyNum(a.account_number)}>
+                  Acct: {a.account_number} {I.copy}
+                </button>
+                <span>{copied === a.account_number ? 'Copied!' : 'Available'}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="ov__actions">
+          {actions.map((a) => (
+            <Link key={a.label} to={a.to} className="ov__action">
+              <span className="ov__action-icon">{a.icon}</span>
+              <span>{a.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="ov__grid">
+        <div className="panel ov__txpanel">
+          <div className="panel__head">
+            <h2>Transactions</h2>
+            <div className="ov__txtools">
+              <button aria-label="Search">{I.search}</button>
+              <button aria-label="More">{I.dots}</button>
+            </div>
+          </div>
+          {tx.length === 0 ? (
+            <p className="muted">No transactions yet.</p>
+          ) : (
+            <ul className="txlist">
+              {tx.map((t) => (
+                <li key={t.id} className="txlist__item">
+                  <div>
+                    <div className="txlist__desc">{t.description}</div>
+                    <div className="txlist__meta">{formatDate(t.created_at)} • {t.accounts?.name || 'Account'}</div>
+                  </div>
+                  <div className={t.type === 'credit' ? 'amount amount--up' : 'amount amount--down'}>
+                    {t.type === 'credit' ? '+' : '-'}{formatCurrency(t.amount)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link to="/app/transactions" className="ov__seeall">View all transactions →</Link>
+        </div>
+
+        <div className="ov__side">
+          <div className="panel ov__quick">
+            <div className="ov__quick-brand"><strong>City</strong>BankGo</div>
+            <div className="ov__quick-actions">
+              <Link to="/app/cards">{I.card}<span>Cards</span></Link>
+              <Link to="/app/support">{I.message}<span>Message</span></Link>
+              <Link to="/app/statements">{I.info}<span>Info</span></Link>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel__head"><h2>Remote deposits</h2></div>
+            <div className="ov__chips">
+              <span className="ov__chip ov__chip--navy">● 3 Processing</span>
+              <span className="ov__chip ov__chip--green">✓ 1 Accepted</span>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel__head"><h2>Messages &amp; Alerts</h2></div>
+            <div className="ov__alert">
+              <span className="ov__alert-icon">{I.message}</span>
+              <div>
+                <div className="ov__alert-title">Account Statement Ready</div>
+                <div className="txlist__meta">Today</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

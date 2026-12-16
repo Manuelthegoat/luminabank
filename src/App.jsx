@@ -1,0 +1,173 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
+import { pathMeta } from './data/site'
+import ProtectedRoute from './components/ProtectedRoute'
+import PublicLayout from './components/PublicLayout'
+import Home from './pages/Home'
+import MarketingPage from './pages/MarketingPage'
+import Contact from './pages/Contact'
+import Calculators from './pages/Calculators'
+import SavingsPage from './pages/SavingsPage'
+import ExpandedInsurance from './pages/ExpandedInsurance'
+import BusinessDebitCards from './pages/BusinessDebitCards'
+import BusinessFundTransfers from './pages/BusinessFundTransfers'
+import BusinessMobileBanking from './pages/BusinessMobileBanking'
+import BusinessOnlineBanking from './pages/BusinessOnlineBanking'
+import BusinessOnlineBillPay from './pages/BusinessOnlineBillPay'
+import BusinessOnlineStatements from './pages/BusinessOnlineStatements'
+import BusinessTelephoneBanking from './pages/BusinessTelephoneBanking'
+import AboutCompany from './pages/AboutCompany'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import DashboardLayout from './pages/DashboardLayout'
+import Overview from './pages/Overview'
+import Accounts from './pages/Accounts'
+import InternalTransfer from './pages/InternalTransfer'
+import Transactions from './pages/Transactions'
+import FundAccount from './pages/FundAccount'
+import PaymentPage from './pages/PaymentPage'
+import DepositCheck from './pages/DepositCheck'
+import WireWizard from './pages/WireWizard'
+import OutgoingPayment from './pages/OutgoingPayment'
+import Cards from './pages/Cards'
+import ApplyCard from './pages/ApplyCard'
+import Statements from './pages/Statements'
+import Investments from './pages/Investments'
+import CreditHistory from './pages/CreditHistory'
+import ApplyCredit from './pages/ApplyCredit'
+import Grants from './pages/Grants'
+import Messages from './pages/Messages'
+import Profile from './pages/Profile'
+import DigitalAssets from './pages/DigitalAssets'
+import Support from './pages/Support'
+import BillPay from './pages/BillPay'
+import Admin from './pages/Admin'
+import Notifications from './pages/Notifications'
+
+// Pages that need a custom component instead of the generic marketing template.
+const special = {
+  '/popular-links/calculators': <Calculators />,
+  '/contact-us/contact-us': <Contact />,
+  '/contact': <Contact />,
+  '/personal/products-and-services/savings-accounts-and-cds': <SavingsPage />,
+  '/personal/products-and-services/expanded-insurance-protection': <ExpandedInsurance />,
+  '/business/electronic-banking/debit-cards': <BusinessDebitCards />,
+  '/business/electronic-banking/fund-transfers': <BusinessFundTransfers />,
+  '/business/electronic-banking/mobile-banking': <BusinessMobileBanking />,
+  '/business/electronic-banking/online-banking': <BusinessOnlineBanking />,
+  '/business/electronic-banking/online-bill-pay': <BusinessOnlineBillPay />,
+  '/business/electronic-banking/online-statements': <BusinessOnlineStatements />,
+  '/business/electronic-banking/telephone-banking': <BusinessTelephoneBanking />,
+  '/about-us/our-company': <AboutCompany />,
+}
+
+const marketingPaths = Object.keys(pathMeta)
+
+export default function App() {
+  const { loading } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="splash">
+        <div className="spinner" />
+      </div>
+    )
+  }
+
+  return (
+    <Routes>
+      {/* Public marketing site */}
+      <Route path="/" element={<PublicLayout />}>
+        <Route index element={<Home />} />
+        {marketingPaths.map((p) => (
+          <Route key={p} path={p.slice(1)} element={special[p] || <MarketingPage />} />
+        ))}
+      </Route>
+
+      {/* Auth */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+
+      {/* Authenticated banking app */}
+      <Route
+        path="/app"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Overview />} />
+        <Route path="accounts" element={<Accounts />} />
+        <Route path="transfer" element={<InternalTransfer />} />
+        <Route path="transactions" element={<Transactions />} />
+        <Route path="fund" element={<FundAccount title="Fund Account" verb="Add funds to" defaultDesc="Account funding" />} />
+        <Route path="payment" element={<PaymentPage />} />
+        <Route path="deposit" element={<DepositCheck />} />
+        <Route
+          path="domestic-wire"
+          element={
+            <WireWizard
+              title="Domestic Transfer"
+              subtitle="Send funds to another Lumina Bank account by account number"
+              submitLabel="Send Transfer"
+              internal
+              numberField="account"
+              recipientFields={[]}
+              descBuilder={(v) => (v.note?.trim() ? `Domestic transfer — ${v.note.trim()}` : 'Domestic transfer')}
+            />
+          }
+        />
+        <Route
+          path="wire"
+          element={
+            <WireWizard
+              title="Wire Transfer"
+              subtitle="Send an international wire to a beneficiary abroad"
+              submitLabel="Send Wire"
+              recipientFields={[
+                { name: 'beneficiary', label: 'Beneficiary Name', placeholder: 'Jane Doe' },
+                { name: 'bankName', label: 'Beneficiary Bank', placeholder: 'Example Bank' },
+                { name: 'swift', label: 'SWIFT / BIC', placeholder: 'EXAMPLEXXX' },
+                { name: 'iban', label: 'IBAN / Account', placeholder: 'XX00 0000 0000' },
+                { name: 'country', label: 'Country', placeholder: 'United Kingdom' },
+              ]}
+              descBuilder={(v) => `International wire to ${v.beneficiary || 'recipient'} (${v.country || ''})`}
+            />
+          }
+        />
+        <Route path="statements" element={<Statements />} />
+        <Route path="cards" element={<Cards />} />
+        <Route path="cards/apply" element={<ApplyCard />} />
+        <Route path="investments" element={<Investments />} />
+        <Route path="apply-credit" element={<ApplyCredit />} />
+        <Route path="credit-history" element={<CreditHistory />} />
+        <Route path="grants" element={<Grants />} />
+        <Route path="digital-assets" element={<DigitalAssets />} />
+        <Route path="support" element={<Support />} />
+        <Route path="bill-pay" element={<BillPay />} />
+        <Route path="theynofitfindam" element={<Admin />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route
+          path="pay-person"
+          element={
+            <OutgoingPayment
+              title="Pay a Person"
+              intro="Send money to a friend or family member"
+              submitLabel="Send Money"
+              fields={[
+                { name: 'recipient', label: 'Recipient email or phone', placeholder: 'name@email.com' },
+                { name: 'note', label: 'Note (optional)', placeholder: 'Dinner', required: false },
+              ]}
+              descBuilder={(v) => `Sent to ${v.recipient || 'recipient'}`}
+            />
+          }
+        />
+        <Route path="messages" element={<Messages />} />
+        <Route path="profile" element={<Profile />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
