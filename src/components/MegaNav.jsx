@@ -47,7 +47,7 @@ export default function MegaNav() {
             <span className="nav__fdic-msg">Backed by the full faith and credit of the U.S. Government</span>
           </div>
           <div className="nav__fdic-right">
-            <a href={`mailto:${DEMO_EMAIL}`}>{icons.mail} {DEMO_EMAIL}</a>
+            <a href={`mailto:${DEMO_EMAIL}`} className="nav__fdic-email">{icons.mail} {DEMO_EMAIL}</a>
             <Link to="/contact-us/contact-us">{icons.phone} Contact Us</Link>
           </div>
         </div>
@@ -56,10 +56,21 @@ export default function MegaNav() {
       {/* Brand bar */}
       <div className="nav__brandbar">
         <div className="container nav__brandbar-inner">
+          <button
+            className="nav__burger"
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((o) => !o)}
+          >
+            ☰
+          </button>
           <Logo />
           <div className="nav__brand-actions">
             <Link to="/login" className="btn btn--primary nav__online">
               {icons.lock} Online Banking
+            </Link>
+            <Link to="/login" className="nav__online-icon" aria-label="Online Banking">
+              {icons.lock}
             </Link>
             <span className="nav__divider" />
             <button className="nav__search" aria-label="Search">{icons.search}</button>
@@ -108,15 +119,6 @@ export default function MegaNav() {
             {icons.shield}
             <span>Member FDIC • Equal Housing Lender</span>
           </div>
-
-          <button
-            className="nav__burger"
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((o) => !o)}
-          >
-            ☰
-          </button>
         </div>
       </div>
 

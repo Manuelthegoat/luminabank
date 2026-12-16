@@ -17,6 +17,7 @@ import BusinessOnlineBillPay from './pages/BusinessOnlineBillPay'
 import BusinessOnlineStatements from './pages/BusinessOnlineStatements'
 import BusinessTelephoneBanking from './pages/BusinessTelephoneBanking'
 import AboutCompany from './pages/AboutCompany'
+import Loader from './components/Loader'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import DashboardLayout from './pages/DashboardLayout'
@@ -67,11 +68,7 @@ export default function App() {
   const { loading } = useAuth()
 
   if (loading) {
-    return (
-      <div className="splash">
-        <div className="spinner" />
-      </div>
-    )
+    return <Loader />
   }
 
   return (
