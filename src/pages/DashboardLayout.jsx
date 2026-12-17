@@ -181,6 +181,7 @@ export default function DashboardLayout() {
       <div className="db__main">
         <header className="db__top">
           <button className="db__burger" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>☰</button>
+          <Logo to="/app" className="db__top-logo" />
           <div className="db__top-right">
             <div className="db__notif" ref={bellRef}>
               <button className="db__iconbtn" aria-label="Notifications" onClick={toggleNotifs}>

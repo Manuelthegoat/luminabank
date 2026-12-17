@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { ensureSeedAccounts, getCachedAccounts, getTransactions } from '../lib/bank'
 import { formatCurrency, formatDate } from '../lib/format'
+import { getProfile } from '../lib/profile'
 
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const I = {
@@ -44,6 +45,15 @@ export default function Overview() {
   const [error, setError] = useState('')
   const [hidden, setHidden] = useState(true)
   const [copied, setCopied] = useState(null)
+  const [avatarUrl, setAvatarUrl] = useState('')
+  const accountsRef = useRef(null)
+  const [activeAccount, setActiveAccount] = useState(0)
+
+  function moveAccount(direction) {
+    const next = Math.max(0, Math.min(accounts.length - 1, activeAccount + direction))
+    accountsRef.current?.children[next]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+    setActiveAccount(next)
+  }
 
   useEffect(() => {
     let active = true
@@ -55,6 +65,12 @@ export default function Overview() {
       .catch((err) => { if (active) setError(err.message) })
     return () => { active = false }
   }, [user])
+
+  useEffect(() => {
+    let active = true
+    getProfile().then((profile) => { if (active) setAvatarUrl(profile?.avatar_url || '') }).catch(() => {})
+    return () => { active = false }
+  }, [])
 
   function copyNum(num) {
     navigator.clipboard?.writeText(num)
@@ -74,26 +90,44 @@ export default function Overview() {
             <div className="ov__date">{today}</div>
             <h1>Hi, {firstName} <span className="ov__status">ACTIVE</span></h1>
           </div>
-          <button className="ov__hide" onClick={() => setHidden((h) => !h)}>
-            {I.eye} {hidden ? 'Show' : 'Hide'}
-          </button>
+          <div className="ov__banner-tools">
+            <button className="ov__hide" onClick={() => setHidden((h) => !h)}>
+              {I.eye} {hidden ? 'Show' : 'Hide'}
+            </button>
+            <span className="ov__profile-mark" aria-label={firstName}>
+              {avatarUrl ? <img src={avatarUrl} alt="" /> : firstName.slice(0, 1).toUpperCase()}
+            </span>
+          </div>
         </div>
 
-        <div className="ov__accounts">
-          {accounts.map((a) => (
-            <div key={a.id} className="ov__acct">
-              <div className="ov__acct-row">
-                <span className="ov__acct-name">{acctIcon(a.type)} {a.name}</span>
-                <span className="ov__acct-bal">{hidden ? '••••••' : formatCurrency(a.balance)}</span>
+        <div className="ov__account-carousel">
+          <button className="ov__account-arrow" aria-label="Previous account" disabled={activeAccount === 0} onClick={() => moveAccount(-1)}>‹</button>
+          <div className="ov__accounts" ref={accountsRef} onScroll={(e) => {
+            const first = e.currentTarget.firstElementChild
+            if (first) setActiveAccount(Math.round(e.currentTarget.scrollLeft / (first.getBoundingClientRect().width + 12)))
+          }}>
+            {accounts.map((a) => (
+              <div key={a.id} className="ov__acct">
+                <div className="ov__acct-row">
+                  <span className="ov__acct-name">{acctIcon(a.type)} {a.name}</span>
+                  <span className="ov__acct-bal">{hidden ? '••••••' : formatCurrency(a.balance)}</span>
+                </div>
+                <div className="ov__acct-sub">
+                  <button className="ov__copy" onClick={() => copyNum(a.account_number)}>
+                    Acct: {a.account_number} {I.copy}
+                  </button>
+                  <span>{copied === a.account_number ? 'Copied!' : <span className="ov__available">Available</span>}</span>
+                </div>
               </div>
-              <div className="ov__acct-sub">
-                <button className="ov__copy" onClick={() => copyNum(a.account_number)}>
-                  Acct: {a.account_number} {I.copy}
-                </button>
-                <span>{copied === a.account_number ? 'Copied!' : 'Available'}</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <button className="ov__account-arrow" aria-label="Next account" disabled={activeAccount >= accounts.length - 1} onClick={() => moveAccount(1)}>›</button>
+        </div>
+        <div className="ov__account-dots" aria-label="Account position">
+          {accounts.map((account, index) => <button key={account.id} aria-label={`Show ${account.name}`} aria-current={activeAccount === index} onClick={() => {
+            accountsRef.current?.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+            setActiveAccount(index)
+          }} />)}
         </div>
 
         <div className="ov__actions">

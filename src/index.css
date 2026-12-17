@@ -712,6 +712,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 
 .db__main { display: flex; flex-direction: column; min-width: 0; }
 .db__top { height: 68px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 20; }
+.db__top-logo { display: none; }
 .db__burger { display: none; font-size: 22px; background: none; border: none; cursor: pointer; color: var(--navy); }
 .db__top-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 .db__iconbtn { position: relative; background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px; border-radius: 8px; }
@@ -883,12 +884,17 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .ov { display: grid; gap: 24px; }
 .ov__banner { background: linear-gradient(160deg, #0f3a60 0%, #0a2746 48%, #061628 100%); color: #fff; border-radius: 16px; padding: 26px 28px 28px; }
 .ov__banner-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.ov__banner-tools { display: flex; align-items: center; gap: 12px; }
+.ov__profile-mark { display: none; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.78); border-radius: 50%; background: #e8f2fb; color: #16466b; font-weight: 800; align-items: center; justify-content: center; }
+.ov__profile-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .ov__date { color: #9fc0d8; font-size: 14px; }
 .ov__banner h1 { color: #fff; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 12px; margin: 4px 0 0; }
 .ov__status { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; background: #d8f5e3; color: #15803d; padding: 4px 11px; border-radius: 999px; }
 .ov__hide { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff; border-radius: 8px; padding: 8px 15px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; }
 .ov__hide:hover { background: rgba(255,255,255,0.22); }
 .ov__accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0; }
+.ov__account-carousel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.ov__account-arrow, .ov__account-dots { display: none; }
 .ov__acct { background: linear-gradient(135deg, #17619b 0%, #124f81 100%); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 16px 18px; }
 .ov__acct-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .ov__acct-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
@@ -2048,15 +2054,56 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 
 /* ---- Phones ---- */
 @media (max-width: 560px) {
-  /* Tighter gutters so content isn't squeezed */
-  .db__content { padding: 16px 13px; }
-  .db__top { padding: 0 14px; height: 60px; }
+  .db { position: relative; left: 50%; width: 100vw; max-width: 100vw; margin: 0; transform: translateX(-50%); grid-template-columns: minmax(0, 1fr); }
+  .db__main { width: 100%; min-width: 0; }
+  .db__content { padding: 0 0 20px; }
+  .db__top { width: 100%; height: 72px; flex: 0 0 72px; padding: 0 22px; gap: 22px; }
+  .db__top-logo { display: inline-flex; margin-right: auto; gap: 5px; min-width: 0; }
+  .db__top-logo .logo__mark { width: 30px; height: 30px; }
+  .db__top-logo .logo__text { font-size: 13px; letter-spacing: -.4px; }
+  .db__top-right { gap: 10px; }
+  .db__usertrigger { gap: 4px; padding: 4px; }
+  .db__usertrigger > svg { width: 14px; }
   .db__logo { padding: 14px 16px; }
 
   /* Headings scale down */
   .page-title { font-size: 22px; }
-  .ov__banner { padding: 22px 18px; }
-  .ov__banner h1 { font-size: 22px; }
+  .ov { display: block; }
+  .ov__banner { margin: 0; padding: 29px 24px 30px; border-radius: 0; background: linear-gradient(120deg, #0b3356 0%, #061a2f 100%); }
+  .ov__banner-head { align-items: center; gap: 10px; }
+  .ov__banner h1 { font-size: 34px; font-weight: 500; gap: 10px; margin-top: 5px; white-space: nowrap; }
+  .ov__date { font-size: 14px; }
+  .ov__status { padding: 4px 10px; font-size: 11px; }
+  .ov__banner-tools { gap: 11px; flex: none; }
+  .ov__profile-mark { display: inline-flex; width: 40px; height: 40px; }
+  .ov__hide { padding: 8px 12px; background: rgba(255,255,255,.12); font-size: 13px; }
+  .ov__account-carousel { grid-template-columns: 22px minmax(0,1fr) 22px; gap: 6px; margin-top: 22px; }
+  .ov__account-arrow { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 48px; padding: 0; border: 0; background: none; color: #a9c8df; font-size: 30px; line-height: 1; cursor: pointer; }
+  .ov__account-arrow:disabled { opacity: .4; }
+  .ov__accounts { display: flex; min-width: 0; gap: 12px; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ov__accounts::-webkit-scrollbar, .ov__actions::-webkit-scrollbar { display: none; }
+  .ov__acct { flex: 0 0 100%; min-width: 0; min-height: 80px; padding: 12px 14px; scroll-snap-align: start; }
+  .ov__acct-row { align-items: flex-start; }
+  .ov__acct-name { font-size: 14px; }
+  .ov__acct-bal { font-size: 20px; }
+  .ov__acct-sub { margin-top: 6px; font-size: 12px; }
+  .ov__account-dots { display: flex; justify-content: center; align-items: center; gap: 7px; min-height: 16px; margin: 13px 0 24px; }
+  .ov__account-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(218,234,246,.5); cursor: pointer; }
+  .ov__account-dots button[aria-current="true"] { width: 24px; background: #fff; }
+  .ov__actions { display: flex; gap: 10px; margin: 0 -24px; padding: 0 24px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ov__action { flex: 0 0 calc((100vw - 78px) / 4); min-width: 0; min-height: 98px; justify-content: center; gap: 7px; padding: 12px 4px; border: 0; border-radius: 13px; background: linear-gradient(145deg, #1478bb, #07528c); font-size: 11px; text-align: center; }
+  .ov__action:nth-child(n + 5) { flex-basis: 94px; }
+  .ov__action-icon svg { width: 21px; height: 21px; }
+  .ov__grid { display: block; padding: 20px; }
+  .ov__txpanel { padding: 17px; border-radius: 15px; box-shadow: 0 2px 8px rgba(12,38,66,.06); }
+  .ov__txpanel .panel__head { align-items: center; flex-wrap: nowrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .ov__txpanel .panel__head h2 { margin: 0; font-size: 19px; }
+  .ov__txpanel .txlist { gap: 0; }
+  .ov__txpanel .txlist__item { align-items: flex-start; padding: 12px 0; }
+  .ov__txpanel .txlist__desc { font-size: 13.5px; }
+  .ov__txpanel .txlist__meta { font-size: 12px; }
+  .ov__txpanel .amount { flex: none; font-size: 14px; }
+  .ov__side { display: none; }
   .appbanner { padding: 20px 18px; }
   .appbanner__title h1 { font-size: 22px; }
   .appbanner__right strong { font-size: 22px; }
@@ -2071,6 +2118,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .txlist__head,
   .card__head-row,
   .acct__acctcard-head { flex-wrap: wrap; }
+  .ov__banner-head { flex-wrap: nowrap; }
 
   /* Action tiles: 3 across stays readable; quick-actions too */
   .ov__quick-actions { grid-template-columns: repeat(3, 1fr); }
@@ -2101,7 +2149,12 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 
 /* ---- Very small phones ---- */
 @media (max-width: 380px) {
-  .ov__actions { grid-template-columns: repeat(2, 1fr); }
+  .ov__banner { padding-left: 18px; padding-right: 18px; }
+  .ov__banner h1 { font-size: 29px; gap: 7px; }
+  .ov__hide { padding: 7px 9px; }
+  .ov__actions { display: flex; margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
+  .ov__action { flex-basis: calc((100vw - 68px) / 4); }
+  .ov__action:nth-child(n + 5) { flex-basis: 86px; }
   .applycard__tiers, .applycard__brands,
   .grant__checks { grid-template-columns: 1fr; }
   .wiz__label { display: none; }
