@@ -46,6 +46,9 @@ export default function Overview() {
   const [hidden, setHidden] = useState(true)
   const [copied, setCopied] = useState(null)
   const [avatarUrl, setAvatarUrl] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [moreOpen, setMoreOpen] = useState(false)
   const accountsRef = useRef(null)
   const [activeAccount, setActiveAccount] = useState(0)
 
@@ -80,6 +83,31 @@ export default function Overview() {
 
   const firstName = (user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'there').split(' ')[0]
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+  const recentTransactions = tx.filter((transaction) => {
+    const query = searchTerm.trim().toLowerCase()
+    return !query || `${transaction.description || ''} ${transaction.accounts?.name || ''}`.toLowerCase().includes(query)
+  })
+
+  function exportRecentTransactions() {
+    const rows = [
+      ['Description', 'Date', 'Account', 'Type', 'Amount'],
+      ...recentTransactions.map((transaction) => [
+        transaction.description || '',
+        formatDate(transaction.created_at),
+        transaction.accounts?.name || '',
+        transaction.type === 'credit' ? 'Credit' : 'Debit',
+        `${transaction.type === 'credit' ? '' : '-'}${Number(transaction.amount).toFixed(2)}`,
+      ]),
+    ]
+    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'recent-transactions.csv'
+    link.click()
+    URL.revokeObjectURL(url)
+    setMoreOpen(false)
+  }
 
   return (
     <div className="ov">
@@ -145,15 +173,30 @@ export default function Overview() {
           <div className="panel__head">
             <h2>Transactions</h2>
             <div className="ov__txtools">
-              <button aria-label="Search">{I.search}</button>
-              <button aria-label="More">{I.dots}</button>
+              <button aria-label={searchOpen ? 'Close transaction search' : 'Search transactions'} aria-expanded={searchOpen} onClick={() => {
+                setSearchOpen((open) => !open)
+                setSearchTerm('')
+              }}>{I.search}</button>
+              <button aria-label="More transaction options" aria-expanded={moreOpen} aria-haspopup="menu" onClick={() => setMoreOpen((open) => !open)}>{I.dots}</button>
+              {moreOpen && (
+                <div className="ov__txmenu" role="menu">
+                  <Link to="/app/transactions" role="menuitem" onClick={() => setMoreOpen(false)}>View all transactions</Link>
+                  <button type="button" role="menuitem" onClick={exportRecentTransactions}>Export recent transactions</button>
+                </div>
+              )}
             </div>
           </div>
-          {tx.length === 0 ? (
-            <p className="muted">No transactions yet.</p>
+          {searchOpen && (
+            <label className="ov__txsearch">
+              {I.search}
+              <input autoFocus type="search" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search recent transactions" aria-label="Search recent transactions" />
+            </label>
+          )}
+          {recentTransactions.length === 0 ? (
+            <p className="muted">{tx.length === 0 ? 'No transactions yet.' : 'No recent transactions match your search.'}</p>
           ) : (
             <ul className="txlist">
-              {tx.map((t) => (
+              {recentTransactions.map((t) => (
                 <li key={t.id} className="txlist__item">
                   <div>
                     <div className="txlist__desc">{t.description}</div>

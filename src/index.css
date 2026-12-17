@@ -908,9 +908,15 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .ov__action-icon { display: inline-flex; }
 
 .ov__grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px; align-items: start; }
-.ov__txtools { display: flex; gap: 6px; }
+.ov__txtools { position: relative; display: flex; gap: 6px; }
 .ov__txtools button { background: none; border: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
 .ov__txtools button:hover { background: #eef3f8; color: var(--navy); }
+.ov__txmenu { position: absolute; z-index: 10; top: calc(100% + 6px); right: 0; min-width: 210px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+.ov__txmenu a, .ov__txmenu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-align: left; text-decoration: none; white-space: nowrap; }
+.ov__txmenu a:hover, .ov__txmenu button:hover { background: #eef3f8; }
+.ov__txsearch { display: flex; align-items: center; gap: 9px; margin: 12px 0 4px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); }
+.ov__txsearch:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(10,61,98,.1); }
+.ov__txsearch input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; }
 .ov__seeall { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; }
 .ov__side { display: grid; gap: 24px; }
 .ov__quick { text-align: center; }
