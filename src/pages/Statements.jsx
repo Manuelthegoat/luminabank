@@ -78,11 +78,12 @@ export default function Statements() {
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lumina Bank Statement</title>
       <style>
         body{font-family:'Segoe UI',system-ui,sans-serif;color:#16202a;margin:40px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0a3d62;padding-bottom:16px;margin-bottom:24px;}
-        .brand{font-size:22px;font-weight:800;color:#0a3d62;}
-        .brand small{display:block;font-size:12px;font-weight:500;color:#5c6b7a;}
-        h1{font-size:18px;margin:0;}
-        .meta{color:#5c6b7a;font-size:13px;}
+        .head{display:flex;justify-content:space-between;align-items:center;background:#0a3d62;color:#fff;border-radius:10px;padding:20px 24px;margin-bottom:24px;}
+        .brand{font-size:22px;font-weight:800;color:#fff;}
+        .brand small{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12px;font-weight:500;color:#d6e5f2;}
+        .fdic-logo{width:26px;height:11px;display:inline-block;color:#fff;}
+        h1{font-size:18px;margin:0;color:#fff;}
+        .meta{color:#d6e5f2;font-size:13px;}
         .sum{display:flex;gap:28px;margin:18px 0 26px;}
         .sum div span{display:block;font-size:12px;color:#5c6b7a;}
         .sum div strong{font-size:17px;}
@@ -92,7 +93,7 @@ export default function Statements() {
         .note{margin-top:30px;font-size:11px;color:#8a97a5;}
       </style></head><body>
       <div class="head">
-        <div class="brand">Lumina Bank<small>Member FDIC</small></div>
+        <div class="brand">Lumina Bank<small>Member <svg class="fdic-logo" viewBox="0 0 38 17" role="img" aria-label="FDIC logo"><text x="0" y="14" fill="currentColor" font-family="Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="-.7">FDIC</text></svg></small></div>
         <div style="text-align:right"><h1>Account Statement</h1>
           <div class="meta">${account.name} ····${String(account.account_number).slice(-4)}<br>
           ${formatDate(statement.start.toISOString())} – ${formatDate(statement.end.toISOString())}</div></div>

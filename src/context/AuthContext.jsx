@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { clearCachedAccounts } from '../lib/bank'
 
 const AuthContext = createContext(null)
 
@@ -38,7 +39,10 @@ export function AuthProvider({ children }) {
       }),
     signIn: (email, password) =>
       supabase.auth.signInWithPassword({ email, password }),
-    signOut: () => supabase.auth.signOut(),
+    signOut: async () => {
+      clearCachedAccounts(session?.user?.id)
+      return supabase.auth.signOut()
+    },
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

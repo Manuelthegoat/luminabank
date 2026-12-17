@@ -190,7 +190,7 @@ const overrides = {
       'Balances and activity accessible on the go',
       'Deposit checks right from your phone',
       'Alerts to keep you connected to your account',
-      'Send money with Zelle®',
+      'Send money with any payment method®',
     ],
   },
   '/personal/electronic-banking/online-bill-pay': {
@@ -280,7 +280,7 @@ const overrides = {
     ],
   },
   '/zelle': {
-    lead: 'Send money with Zelle® — fast, safe, and easy, right from your Lumina Bank app.',
+    lead: 'Send money with any payment method® — fast, safe, and easy, right from your Lumina Bank app.',
     bullets: [
       'Send money to friends and family in minutes',
       'All you need is an email or U.S. mobile number',

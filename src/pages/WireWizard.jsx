@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { ensureSeedAccounts, payOut, lookupAccount, transferToNumber } from '../lib/bank'
+import { ensureSeedAccounts, getCachedAccounts, payOut, lookupAccount, transferToNumber } from '../lib/bank'
 import { formatCurrency, maskAccount } from '../lib/format'
 
 const wireIcon = (
@@ -41,8 +41,11 @@ export default function WireWizard({
   numberField = 'account',
 }) {
   const { user } = useAuth()
-  const [accounts, setAccounts] = useState([])
-  const [accountId, setAccountId] = useState('')
+  const [accounts, setAccounts] = useState(() => getCachedAccounts(user))
+  const [accountId, setAccountId] = useState(() => {
+    const cached = getCachedAccounts(user)
+    return cached.find((a) => a.type === 'checking')?.id || cached[0]?.id || ''
+  })
   const [step, setStep] = useState(1)
   const [fields, setFields] = useState({})
   const [amount, setAmount] = useState('')

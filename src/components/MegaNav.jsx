@@ -41,7 +41,7 @@ export default function MegaNav() {
       <div className="nav__fdic">
         <div className="container nav__fdic-inner">
           <div className="nav__fdic-left">
-            <span className="fdic-badge">FDIC</span>
+            <img className="fdic-badge" src="https://upload.wikimedia.org/wikipedia/commons/e/e6/US-FDIC-Logo.svg" alt="FDIC — Federal Deposit Insurance Corporation" />
             <strong>FDIC-Insured</strong>
             <span className="nav__fdic-dot">•</span>
             <span className="nav__fdic-msg">Backed by the full faith and credit of the U.S. Government</span>

@@ -1,14 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, Navigate } from 'react-router-dom'
 import { formatCurrency } from '../lib/format'
 import { submitPaymentProof } from '../lib/payments'
+import { listPaymentMethods } from '../lib/admin'
 
-const settings = {
-  Bitcoin: { network: 'Bitcoin', address: import.meta.env.VITE_BTC_DEPOSIT_ADDRESS },
-  Ethereum: { network: 'Ethereum (ERC-20)', address: import.meta.env.VITE_ETH_DEPOSIT_ADDRESS },
-  Litecoin: { network: 'Litecoin', address: import.meta.env.VITE_LTC_DEPOSIT_ADDRESS },
-  USDT: { network: 'USDT (TRC-20)', address: import.meta.env.VITE_USDT_DEPOSIT_ADDRESS },
-}
+const networks = { Bitcoin: 'Bitcoin', Ethereum: 'Ethereum (ERC-20)', USDT: 'USDT (TRC-20)', 'Pay with Wire': 'Bank wire' }
 
 function PaymentIcon({ type }) {
   if (type === 'upload') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4" /></svg>
@@ -26,11 +22,16 @@ export default function PaymentPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [paymentMethods, setPaymentMethods] = useState({})
+  useEffect(() => {
+    listPaymentMethods().then((rows) => setPaymentMethods(Object.fromEntries(rows.map((row) => [row.method, row]))))
+      .catch((e) => setError(e.message))
+  }, [])
+
+  const payment = paymentMethods[state?.gateway]
+  const [reference] = useState(() => `DEP-${crypto.randomUUID().slice(0, 8).toUpperCase()}`)
 
   if (!state?.gateway || !state?.amount || !state?.accountId) return <Navigate to="/app/fund" replace />
-
-  const payment = settings[state.gateway]
-  const [reference] = useState(() => `DEP-${crypto.randomUUID().slice(0, 8).toUpperCase()}`)
 
   async function copyAddress() {
     if (!payment?.address) return
@@ -69,15 +70,15 @@ export default function PaymentPage() {
         <strong className="payment-total">{formatCurrency(state.amount)}</strong>
         <span className="payment-method"><i /> Payment Method: <b>{state.gateway}</b></span>
         <div className="payment-qr-wrap">
-          {payment?.address ? <img className="payment-qr" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(payment.address)}`} alt={`${state.gateway} wallet QR code`} /> : <div className="payment-qr payment-qr--empty"><PaymentIcon type="info"/><span>Payment QR unavailable</span><small>Wallet address not configured</small></div>}
+          {payment?.qr_url ? <img className="payment-qr" src={payment.qr_url} alt={`${state.gateway} payment QR code`} /> : payment?.address ? <img className="payment-qr" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(payment.address)}`} alt={`${state.gateway} payment QR code`} /> : <div className="payment-qr payment-qr--empty"><PaymentIcon type="info"/><span>Payment QR unavailable</span><small>Payment details not configured</small></div>}
         </div>
       </section>
 
       <section className="payment-card payment-details">
         <div className="payment-card__head"><h2><PaymentIcon type="info"/>Payment Details &amp; Instructions</h2><span>{reference}</span></div>
-        <label className="payment-address-label">Official {state.gateway} Wallet Address</label>
-        <div className="payment-address"><code>{payment?.address || 'Wallet address not configured'}</code><button type="button" onClick={copyAddress} disabled={!payment?.address}>{copied ? 'Copied!' : 'Copy address'}</button></div>
-        <p className="payment-network"><b>Network: {payment?.network || state.gateway}</b><span>Please send the exact amount to avoid deposit delays.</span></p>
+        <label className="payment-address-label">{state.gateway === 'Pay with Wire' ? 'Wire Account Number' : `Official ${state.gateway} Wallet Address`}</label>
+        <div className="payment-address"><code>{payment?.address || 'Payment details not configured'}</code><button type="button" onClick={copyAddress} disabled={!payment?.address}>{copied ? 'Copied!' : 'Copy'}</button></div>
+        <p className="payment-network"><b>{networks[state.gateway] || state.gateway}</b><span>Please send the exact amount to avoid deposit delays.</span></p>
       </section>
 
       <form className="payment-card payment-proof" onSubmit={handleSubmit}>

@@ -44,6 +44,7 @@ import Support from './pages/Support'
 import BillPay from './pages/BillPay'
 import Admin from './pages/Admin'
 import Notifications from './pages/Notifications'
+import LanguageSwitcher from './components/LanguageSwitcher'
 
 // Pages that need a custom component instead of the generic marketing template.
 const special = {
@@ -72,6 +73,8 @@ export default function App() {
   }
 
   return (
+    <>
+    <LanguageSwitcher />
     <Routes>
       {/* Public marketing site */}
       <Route path="/" element={<PublicLayout />}>
@@ -166,5 +169,6 @@ export default function App() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   )
 }

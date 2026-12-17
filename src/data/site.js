@@ -180,7 +180,7 @@ function buildPathMeta() {
     '/commercial/treasury-management/remote-deposit-capture': { label: 'Remote Deposit Capture', crumbs: ['Business', 'Treasury Management'] },
     '/sba-loans': { label: 'SBA Lending', crumbs: ['Business', 'Loans & Credit'] },
     '/online-security': { label: 'Online Security / Fraud Center', crumbs: ['Security & Privacy'] },
-    '/zelle': { label: 'Send Money with Zelle®', crumbs: ['Popular Links'] },
+    '/zelle': { label: 'Send money with any payment method®', crumbs: ['Popular Links'] },
     '/contact': { label: 'Contact Us', crumbs: ['Contact Us'] },
   }
   return { ...extras, ...meta, ...extras }

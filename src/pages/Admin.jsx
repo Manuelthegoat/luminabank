@@ -9,6 +9,9 @@ import {
   setCardAppStatus,
   setLoanStatus,
   setGrantStatus,
+  listPaymentMethods,
+  savePaymentMethod,
+  uploadPaymentQr,
 } from "../lib/admin";
 
 const shield = (
@@ -182,6 +185,57 @@ function TestFundingPanel() {
   );
 }
 
+function WireAccountPanel() {
+  const methods = ["Pay with Wire", "USDT", "Ethereum", "Bitcoin"];
+  const [method, setMethod] = useState(methods[0]);
+  const [records, setRecords] = useState({});
+  const [address, setAddress] = useState("");
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    listPaymentMethods().then((rows) => {
+      const next = Object.fromEntries(rows.map((row) => [row.method, row]));
+      setRecords(next); setAddress(next[method]?.address || "");
+    }).catch((e) => setError(e.message));
+  }, []);
+  function changeMethod(value) { setMethod(value); setAddress(records[value]?.address || ""); setFile(null); setError(""); setNotice(""); }
+  async function save(e) {
+    e.preventDefault(); setBusy(true); setError(""); setNotice("");
+    let uploadedPath = "";
+    try {
+      const oldPath = records[method]?.qr_path || "";
+      uploadedPath = file ? await uploadPaymentQr(method, file) : oldPath;
+      await savePaymentMethod({ method, address, qrPath: uploadedPath });
+      const rows = await listPaymentMethods();
+      const next = Object.fromEntries(rows.map((row) => [row.method, row]));
+      setRecords(next); setFile(null);
+      if (file && oldPath && oldPath !== uploadedPath) {
+        // Older QR images are harmless if cleanup fails.
+      }
+      setNotice("Payment details saved.");
+    }
+    catch (e) { setError(e.message); }
+    finally { setBusy(false); }
+  }
+  return <div className="panel" style={{ maxWidth: 560 }}>
+    <form onSubmit={save} className="loan__form">
+      <div className="dc__field"><label htmlFor="payment-method">Payment method</label>
+        <select id="payment-method" value={method} onChange={(e) => changeMethod(e.target.value)}>{methods.map((name) => <option key={name}>{name}</option>)}</select></div>
+      <div className="dc__field"><label htmlFor="payment-address">{method === "Pay with Wire" ? "Account number shown to customers" : "Wallet address shown to customers"}</label>
+        <input id="payment-address" value={address} onChange={(e) => setAddress(e.target.value)} maxLength={256} required /></div>
+      <div className="dc__field"><label htmlFor="payment-qr">QR code image (optional; PNG, JPG, or WebP, up to 5 MB)</label>
+        <input id="payment-qr" type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+        {file && <small>{file.name}</small>}
+        {!file && records[method]?.qr_url && <img className="payment-qr" src={records[method].qr_url} alt={`${method} QR code currently shown to customers`} />}</div>
+      {error && <div className="alert alert--error">{error}</div>}
+      {notice && <div className="alert alert--success">{notice}</div>}
+      <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={busy}>{busy ? "Saving…" : "Save Payment Details"}</button>
+    </form>
+  </div>;
+}
+
 function Badge({ status }) {
   const s = (status || "").toLowerCase();
   const cls =
@@ -330,6 +384,7 @@ export default function Admin() {
             >
               Test Funding
             </button>
+            <button className={`btn--chip${tab === "wire" ? " is-active" : ""}`} onClick={() => setTab("wire")}>Payment Methods</button>
           </div>
 
           {error && <div className="alert alert--error">{error}</div>}
@@ -483,6 +538,7 @@ export default function Admin() {
           )}
 
           {tab === "test" && <TestFundingPanel />}
+          {tab === "wire" && <WireAccountPanel />}
         </>
       )}
     </div>

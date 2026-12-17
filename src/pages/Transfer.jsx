@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { ensureSeedAccounts, transfer } from '../lib/bank'
+import { ensureSeedAccounts, getCachedAccounts, transfer } from '../lib/bank'
 import { formatCurrency } from '../lib/format'
 
 export default function Transfer() {
   const { user } = useAuth()
-  const [accounts, setAccounts] = useState([])
-  const [fromId, setFromId] = useState('')
-  const [toId, setToId] = useState('')
+  const [accounts, setAccounts] = useState(() => getCachedAccounts(user))
+  const [fromId, setFromId] = useState(() => getCachedAccounts(user)[0]?.id || '')
+  const [toId, setToId] = useState(() => getCachedAccounts(user)[1]?.id || '')
   const [amount, setAmount] = useState('')
   const [memo, setMemo] = useState('')
   const [error, setError] = useState('')

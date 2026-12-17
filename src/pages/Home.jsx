@@ -59,7 +59,7 @@ const mobileFeatures = [
   'Balances and activity accessible on the go',
   'Deposit checks right from your phone',
   'Alerts to keep you connected to your account',
-  'Send money with Zelle®',
+  'Send money with any payment method®',
 ]
 
 const arrowIcon = (
@@ -113,8 +113,7 @@ export default function Home() {
         <div
           className="hero__bg"
           style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1800&q=80")',
+            backgroundImage: 'url("/home-hero.jpg")',
           }}
         />
         <div className="hero__overlay" />

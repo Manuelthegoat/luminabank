@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { ensureSeedAccounts, transfer } from '../lib/bank'
+import { ensureSeedAccounts, getCachedAccounts, transfer } from '../lib/bank'
 import { formatCurrency, maskAccount } from '../lib/format'
 
 const swapIcon = (
@@ -32,8 +32,11 @@ const STEPS = ['From Account', 'To Account', 'Amount & PIN']
 
 export default function InternalTransfer() {
   const { user } = useAuth()
-  const [accounts, setAccounts] = useState([])
-  const [fromId, setFromId] = useState('')
+  const [accounts, setAccounts] = useState(() => getCachedAccounts(user))
+  const [fromId, setFromId] = useState(() => {
+    const cached = getCachedAccounts(user)
+    return cached.find((a) => a.type === 'checking')?.id || cached[0]?.id || ''
+  })
   const [toId, setToId] = useState('')
   const [step, setStep] = useState(1)
   const [amount, setAmount] = useState('')

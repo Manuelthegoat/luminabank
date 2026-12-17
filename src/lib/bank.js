@@ -7,12 +7,54 @@ import { supabase } from './supabase'
 
 // ---- Accounts ----
 
+function accountCacheCookieName(userId) {
+  return `lumina_accounts_${String(userId || '').replace(/[^a-zA-Z0-9_-]/g, '')}`
+}
+
+export function getCachedAccounts(user) {
+  if (!user?.id || typeof document === 'undefined') return []
+  const name = accountCacheCookieName(user.id)
+  const entry = document.cookie.split('; ').find((part) => part.startsWith(`${name}=`))
+  if (!entry) return []
+  try {
+    const parsed = JSON.parse(decodeURIComponent(entry.slice(name.length + 1)))
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function clearCachedAccounts(userId) {
+  if (!userId || typeof document === 'undefined') return
+  document.cookie = `${accountCacheCookieName(userId)}=; Path=/; Max-Age=0; SameSite=Lax`
+}
+
+async function storeCachedAccounts(accounts) {
+  if (typeof document === 'undefined') return
+  try {
+    const { data } = await supabase.auth.getSession()
+    const userId = data.session?.user?.id
+    if (!userId) return
+    const name = accountCacheCookieName(userId)
+    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+    const value = encodeURIComponent(JSON.stringify(accounts.map((a) => ({
+      id: a.id,
+      type: a.type,
+      name: a.name,
+      account_number: `•••• ${String(a.account_number || '').slice(-4)}`,
+      balance: Number(a.balance || 0),
+    }))))
+    document.cookie = `${name}=${value}; Path=/; Max-Age=86400; SameSite=Lax${secure}`
+  } catch { /* Account data should still load if the optional display cache is unavailable. */ }
+}
+
 export async function getAccounts() {
   const { data, error } = await supabase
     .from('accounts')
     .select('*')
     .order('created_at', { ascending: true })
   if (error) throw error
+  await storeCachedAccounts(data)
   return data
 }
 
@@ -25,11 +67,17 @@ export async function ensureSeedAccounts() {
   return getAccounts()
 }
 
+async function refreshAccountCache() {
+  try { await getAccounts() } catch { /* A completed transaction must not appear to fail due to cache refresh. */ }
+}
+
 // Wipe the current user's accounts and transactions, then re-provision fresh
 // zero-balance accounts. Scoped to the signed-in user on the server.
 export async function resetDemoData() {
   const { error } = await supabase.rpc('reset_my_data')
   if (error) throw error
+  const { data } = await supabase.auth.getSession()
+  clearCachedAccounts(data.session?.user?.id)
   return true
 }
 
@@ -43,6 +91,7 @@ export async function payOut({ accountId, amount, description, pin }) {
     p_pin: String(pin ?? ''),
   })
   if (error) throw new Error(error.message)
+  await refreshAccountCache()
   return true
 }
 
@@ -55,6 +104,7 @@ export async function debitAccount({ accountId, amount, description }) {
     p_description: description || 'Payment',
   })
   if (error) throw new Error(error.message)
+  await refreshAccountCache()
   return true
 }
 
@@ -67,6 +117,7 @@ export async function addFunds({ accountId, amount, description }) {
     p_description: description || 'Deposit',
   })
   if (error) throw new Error(error.message)
+  await refreshAccountCache()
   return true
 }
 
@@ -109,6 +160,7 @@ export async function transfer({ fromId, toId, amount, memo, pin }) {
     p_pin: String(pin ?? ''),
   })
   if (error) throw new Error(error.message)
+  await refreshAccountCache()
   return true
 }
 
@@ -134,5 +186,6 @@ export async function transferToNumber({ fromId, toNumber, amount, memo, pin }) 
     p_pin: String(pin ?? ''),
   })
   if (error) throw new Error(error.message)
+  await refreshAccountCache()
   return true
 }

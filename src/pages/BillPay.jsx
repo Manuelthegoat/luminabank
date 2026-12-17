@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { getAccounts, payOut } from '../lib/bank'
+import { getAccounts, getCachedAccounts, payOut } from '../lib/bank'
+import { useAuth } from '../context/AuthContext'
 import { formatCurrency, maskAccount } from '../lib/format'
 
 const sv = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -51,8 +52,12 @@ const BILLERS = [
 const FILTERS = ['All Billers', ...Object.keys(CATS)]
 
 export default function BillPay() {
-  const [accounts, setAccounts] = useState([])
-  const [accountId, setAccountId] = useState('')
+  const { user } = useAuth()
+  const [accounts, setAccounts] = useState(() => getCachedAccounts(user))
+  const [accountId, setAccountId] = useState(() => {
+    const cached = getCachedAccounts(user)
+    return cached.find((a) => a.type === 'checking')?.id || cached[0]?.id || ''
+  })
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('All Billers')
   const [selected, setSelected] = useState(null)
@@ -73,7 +78,7 @@ export default function BillPay() {
   }
   useEffect(() => {
     reload().catch((e) => setError(e.message))
-  }, [])
+  }, [user])
 
   const checking = accounts.find((a) => a.type === 'checking') || accounts[0]
 

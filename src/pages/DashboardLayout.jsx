@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import Logo from '../components/Logo'
 import { listNotifications, unreadCount, markAllRead, markRead } from '../lib/notifications'
 import { getProfile } from '../lib/profile'
+import { useTranslation } from 'react-i18next'
 
 function timeAgo(iso) {
   const then = new Date(iso).getTime()
@@ -69,6 +70,7 @@ function initials(name) {
 }
 
 export default function DashboardLayout() {
+  const { t } = useTranslation()
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -165,7 +167,7 @@ export default function DashboardLayout() {
               onClick={() => setOpen(false)}
             >
               <span className="db__nav-icon">{item.icon}</span>
-              {item.label}
+              {t(({ Dashboard: 'nav.dashboard', 'Fund Account': 'nav.fund', 'Deposit Check': 'nav.deposit', 'Domestic Wire': 'nav.domestic', 'Wire Transfer': 'nav.wire', 'Internal Transfer': 'nav.internal', Transactions: 'nav.transactions', Statements: 'nav.statements', Cards: 'nav.cards', Investments: 'nav.investments', 'Apply Credit': 'nav.applyCredit', 'Credit History': 'nav.creditHistory', Grants: 'nav.grants', 'Digital Assets': 'nav.digitalAssets', Support: 'nav.support' })[item.label] || item.label)}
             </NavLink>
           ))}
         </nav>

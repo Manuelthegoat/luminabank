@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { ensureSeedAccounts, getTransactions } from '../lib/bank'
+import { ensureSeedAccounts, getCachedAccounts, getTransactions } from '../lib/bank'
 import { formatCurrency, formatDate } from '../lib/format'
 
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -39,29 +39,20 @@ function acctIcon(type) {
 
 export default function Overview() {
   const { user } = useAuth()
-  const [accounts, setAccounts] = useState([])
+  const [accounts, setAccounts] = useState(() => getCachedAccounts(user))
   const [tx, setTx] = useState([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [hidden, setHidden] = useState(false)
+  const [hidden, setHidden] = useState(true)
   const [copied, setCopied] = useState(null)
 
   useEffect(() => {
     let active = true
-    async function load() {
-      try {
-        const accts = await ensureSeedAccounts(user)
-        const t = await getTransactions(8)
-        if (!active) return
-        setAccounts(accts)
-        setTx(t)
-      } catch (err) {
-        if (active) setError(err.message)
-      } finally {
-        if (active) setLoading(false)
-      }
-    }
-    load()
+    ensureSeedAccounts(user)
+      .then((accts) => { if (active) setAccounts(accts) })
+      .catch((err) => { if (active) setError(err.message) })
+    getTransactions(8)
+      .then((transactions) => { if (active) setTx(transactions) })
+      .catch((err) => { if (active) setError(err.message) })
     return () => { active = false }
   }, [user])
 
@@ -71,14 +62,12 @@ export default function Overview() {
     setTimeout(() => setCopied(null), 1500)
   }
 
-  if (loading) return <div className="loading">Loading your dashboard…</div>
-  if (error) return <div className="alert alert--error">{error}</div>
-
   const firstName = (user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'there').split(' ')[0]
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
 
   return (
     <div className="ov">
+      {error && <div className="alert alert--error">{error}</div>}
       <section className="ov__banner">
         <div className="ov__banner-head">
           <div>
