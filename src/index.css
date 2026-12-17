@@ -2104,6 +2104,31 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .ov__txpanel .txlist__meta { font-size: 12px; }
   .ov__txpanel .amount { flex: none; font-size: 14px; }
   .ov__side { display: none; }
+
+  /* Keep the transactions view inside the phone viewport and stack table fields. */
+  .dc { width: 100%; min-width: 0; gap: 14px; }
+  .txb { width: 100%; min-width: 0; padding: 22px 24px 24px; border-radius: 0 0 16px 16px; }
+  .txb h1 { font-size: 26px; }
+  .txb__stats { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .txb__stat { min-width: 0; padding: 13px 14px; }
+  .txb__stat strong { font-size: 23px; overflow-wrap: anywhere; }
+  .txf { min-width: 0; padding: 14px; gap: 12px; }
+  .txf__search { min-width: 0; width: 100%; }
+  .txf__pills { width: 100%; }
+  .dc > .panel { min-width: 0; padding: 16px; }
+  .txtable-wrap { overflow: visible; }
+  .txtable, .txtable thead, .txtable tbody, .txtable tr, .txtable th, .txtable td { display: block; width: 100%; }
+  .txtable thead { display: none; }
+  .txtable tbody tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .txtable tbody tr:last-child { border-bottom: 0; }
+  .txtable tbody td { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 5px 0; border: 0; text-align: right; font-size: 13px; }
+  .txtable tbody td::before { content: attr(data-label); flex: 0 0 76px; color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; }
+  .txtable tbody td:first-child { display: block; padding: 2px 0 8px; text-align: left; }
+  .txtable tbody td:first-child::before { display: none; }
+  .txrow { align-items: flex-start; gap: 9px; }
+  .txrow__icon { width: 30px; height: 30px; }
+  .txrow__text { min-width: 0; text-align: left; font-size: 13px; overflow-wrap: anywhere; }
+  .txtable td.right { white-space: normal; }
   .appbanner { padding: 20px 18px; }
   .appbanner__title h1 { font-size: 22px; }
   .appbanner__right strong { font-size: 22px; }
