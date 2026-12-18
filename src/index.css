@@ -913,7 +913,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .ov__profile-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .ov__date { color: #9fc0d8; font-size: 14px; }
 .ov__banner h1 { color: #fff; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 12px; margin: 4px 0 0; }
-.ov__status { position: absolute; top: -4px; right: -4px; display: block; width: 10px; height: 10px; border: 1px solid #08243e; border-radius: 50%; background: #35d983; box-shadow: 0 0 0 1px rgba(53,217,131,.14); }
+.ov__status { position: absolute; top: -4px; right: -6px; display: block; width: 10px; height: 10px; border: 1px solid #08243e; border-radius: 50%; background: #35d983; box-shadow: 0 0 0 1px rgba(53,217,131,.14); }
 .ov__hide { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff; border-radius: 8px; padding: 8px 15px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; }
 .ov__hide:hover { background: rgba(255,255,255,0.22); }
 .ov__accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0; }
@@ -933,6 +933,8 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .ov__action-icon { display: inline-flex; }
 
 .ov__grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px; align-items: start; }
+.ov__txpanel .panel__head h2,
+.ov__txpanel .txlist__desc { font-weight: 400; }
 .ov__txtools { position: relative; display: flex; gap: 6px; }
 .ov__txtools button { background: none; border: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
 .ov__txtools button:hover { background: #eef3f8; color: var(--navy); }
@@ -2208,7 +2210,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .ov { display: block; }
   .ov__banner { margin: 0; padding: 29px 24px 30px; border-radius: 0; background: linear-gradient(120deg, #0b3356 0%, #061a2f 100%); }
   .ov__banner-head { align-items: center; gap: 10px; }
-  .ov__banner h1 { font-size: 34px; font-weight: 500; gap: 10px; margin-top: 5px; white-space: nowrap; }
+  .ov__banner h1 { font-size: 30px; font-weight: 500; gap: 10px; margin-top: 5px; white-space: nowrap; }
   .ov__date { font-size: 14px; }
   .ov__banner-tools { gap: 11px; flex: none; }
   .ov__profile-mark { display: inline-flex; width: 40px; height: 40px; }
@@ -2228,12 +2230,12 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .ov__account-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(218,234,246,.5); cursor: pointer; }
   .ov__account-dots button[aria-current="true"] { width: 24px; background: #fff; }
   .ov__actions { display: flex; gap: 10px; margin: 0 -24px; padding: 0 24px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .ov__action { flex: 0 0 94px; min-width: 0; height: 97px; min-height: 97px; justify-content: center; gap: 8px; padding: 10px 5px; border: 0; border-radius: 13px; background: linear-gradient(145deg, #1478bb, #07528c); font-size: 13px; text-align: center; }
-  .ov__action-icon svg { width: 27px; height: 27px; }
+  .ov__action { flex: 0 0 84px; min-width: 0; height: 88px; min-height: 88px; justify-content: center; gap: 6px; padding: 8px 4px; border: 0; border-radius: 11px; background: linear-gradient(145deg, #1478bb, #07528c); font-size: 12px; text-align: center; }
+  .ov__action-icon svg { width: 24px; height: 24px; }
   .ov__grid { display: block; padding: 20px; }
   .ov__txpanel { padding: 17px; border-radius: 15px; box-shadow: 0 2px 8px rgba(12,38,66,.06); }
   .ov__txpanel .panel__head { align-items: center; flex-wrap: nowrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .ov__txpanel .panel__head h2 { margin: 0; font-size: 19px; }
+  .ov__txpanel .panel__head h2 { margin: 0; font-size: 19px; font-weight: 400; }
   .ov__txpanel .txlist { gap: 0; }
   .ov__txpanel .txlist__item { align-items: flex-start; padding: 12px 0; }
   .ov__txpanel .txlist__desc { font-size: 13.5px; }
@@ -2361,7 +2363,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .ov__banner h1 { font-size: 29px; gap: 7px; }
   .ov__hide { padding: 7px 9px; }
   .ov__actions { display: flex; margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
-  .ov__action { flex-basis: 94px; }
+  .ov__action { flex-basis: 84px; }
   .applycard__tiers, .applycard__brands,
   .grant__checks { grid-template-columns: 1fr; }
   .wiz__label { display: none; }
