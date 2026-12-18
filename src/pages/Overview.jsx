@@ -119,7 +119,7 @@ export default function Overview() {
         <div className="ov__banner-head">
           <div>
             <div className="ov__date">{today}</div>
-            <h1>Hi, {firstName} <span className="ov__status" role="status" aria-label="Active" title="Active" /></h1>
+            <h1>Hi, {firstName}</h1>
           </div>
           <div className="ov__banner-tools">
             <button className="ov__hide" onClick={() => setHidden((h) => !h)}>
@@ -127,6 +127,7 @@ export default function Overview() {
             </button>
             <span className="ov__profile-mark" aria-label={firstName}>
               {avatarUrl ? <img src={avatarUrl} alt="" /> : firstName.slice(0, 1).toUpperCase()}
+              <span className="ov__status" role="status" aria-label="Active" title="Active" />
             </span>
           </div>
         </div>

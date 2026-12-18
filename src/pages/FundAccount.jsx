@@ -68,7 +68,7 @@ export default function FundAccount({ title = 'Fund Account', defaultDesc = 'Acc
               <span className="fund-gateway__icon"><Icon type="card" /></span>
               <span className="fund-gateway__copy">
                 <strong>{name === 'Pay with Wire' ? 'Bank Transfer' : name}</strong>
-                <small>{name === 'Pay with Wire' ? 'bank to bank money transfer.' : t('fund.speed')}</small>
+                <small>{name === 'Pay with Wire' ? 'Bank to Bank Money Transfer' : t('fund.speed')}</small>
               </span>
               <span className="fund-gateway__radio" />
             </button>

@@ -909,11 +909,11 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .ov__banner { background: linear-gradient(160deg, #0f3a60 0%, #0a2746 48%, #061628 100%); color: #fff; border-radius: 16px; padding: 26px 28px 28px; }
 .ov__banner-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .ov__banner-tools { display: flex; align-items: center; gap: 12px; }
-.ov__profile-mark { display: none; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.78); border-radius: 50%; background: #e8f2fb; color: #16466b; font-weight: 800; align-items: center; justify-content: center; }
+.ov__profile-mark { position: relative; display: none; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.78); border-radius: 50%; background: #e8f2fb; color: #16466b; font-weight: 800; align-items: center; justify-content: center; }
 .ov__profile-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .ov__date { color: #9fc0d8; font-size: 14px; }
 .ov__banner h1 { color: #fff; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 12px; margin: 4px 0 0; }
-.ov__status { display: inline-block; flex: none; width: 10px; height: 10px; margin-left: 2px; border-radius: 50%; background: #35d983; box-shadow: 0 0 0 2px rgba(53,217,131,.12); }
+.ov__status { position: absolute; top: -4px; right: -4px; display: block; width: 10px; height: 10px; border: 1px solid #08243e; border-radius: 50%; background: #35d983; box-shadow: 0 0 0 1px rgba(53,217,131,.14); }
 .ov__hide { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff; border-radius: 8px; padding: 8px 15px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; }
 .ov__hide:hover { background: rgba(255,255,255,0.22); }
 .ov__accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0; }
@@ -2015,6 +2015,31 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .bill__info small { color: var(--muted); font-size: 12.5px; }
 .bill__pay { display: inline-flex; align-items: center; gap: 5px; padding: 9px 16px; white-space: nowrap; }
 .bill__paypanel { max-width: 640px; }
+
+@media (max-width: 620px) {
+  .bill__banner { min-height: 78px; padding: 14px 16px; border-radius: 14px; align-items: center; }
+  .bill__banner .appbanner__title { gap: 9px; min-width: 0; }
+  .bill__banner .appbanner__icon { width: 28px; height: 28px; border-radius: 0; background: transparent; color: #32c5ff; }
+  .bill__banner .appbanner__icon svg { width: 20px; height: 20px; }
+  .bill__banner .appbanner__title h1 { font-size: 17px; }
+  .bill__banner .appbanner__title p { margin-top: 3px; font-size: 10.5px; line-height: 1.35; }
+  .bill__banner .appbanner__right { display: none; }
+  .bill__directory { padding: 16px; border-radius: 12px; }
+  .bill__search { margin-bottom: 12px; }
+  .bill__search svg { left: 11px; width: 15px; height: 15px; }
+  .bill__search input { padding: 8px 10px 8px 30px; border-radius: 10px; font-size: 10px; }
+  .bill__tabs { gap: 5px; flex-wrap: nowrap; overflow-x: auto; margin: 0 0 15px; padding-bottom: 1px; scrollbar-width: none; }
+  .bill__tabs::-webkit-scrollbar { display: none; }
+  .bill__tabs .txf__pill { flex: 0 0 auto; padding: 6px 10px; font-size: 9px; }
+  .bill__grid { grid-template-columns: 1fr; gap: 10px; }
+  .bill__card { min-height: 60px; gap: 9px; padding: 9px 12px; border-radius: 11px; }
+  .bill__icon { width: 32px; height: 32px; border-radius: 9px; }
+  .bill__icon svg { width: 17px; height: 17px; }
+  .bill__info strong { font-size: 10px; line-height: 1.2; }
+  .bill__info small { font-size: 8px; }
+  .bill__pay { gap: 3px; padding: 5px 10px; border-radius: 7px; font-size: 9px; }
+  .bill__pay svg { width: 12px; height: 12px; }
+}
 
 @media (max-width: 1000px) { .bill__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .bill__grid { grid-template-columns: 1fr; } }
