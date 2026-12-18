@@ -107,8 +107,8 @@ export default function DigitalAssets() {
   const shownSwaps = showAll ? swaps : swaps.slice(0, 5)
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc digital-assets-page">
+      <div className="appbanner digital-assets-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{I.swap}</span>
           <div>
@@ -134,7 +134,7 @@ export default function DigitalAssets() {
         ))}
       </div>
 
-      <div className="panel swapbox">
+      <div className="panel swapbox digital-assets-page__swapbox">
         <div className="swapbox__head">
           <h2>{I.refresh} Swap Instant Exchange</h2>
           <span className="swapbox__badge">Zero Fee Conversion</span>
@@ -177,7 +177,7 @@ export default function DigitalAssets() {
         </button>
       </div>
 
-      <div className="panel" ref={historyRef}>
+      <div className="panel digital-assets-page__history" ref={historyRef}>
         <div className="txlist__head">
           <h2>{I.history} Recent Swaps</h2>
           {swaps.length > 5 && (

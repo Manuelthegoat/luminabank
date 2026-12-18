@@ -78,8 +78,8 @@ export default function CreditHistory() {
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc credit-history-page">
+      <div className="appbanner credit-history-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{I.receipt}</span>
           <div>
@@ -90,7 +90,7 @@ export default function CreditHistory() {
         <button type="button" className="btn btn--ghost-light" onClick={() => navigate('/app/apply-credit')}>+ Apply for New Loan</button>
       </div>
 
-      <div className="cardstats">
+      <div className="cardstats credit-history-page__stats">
         <div className="panel cardstat">
           <div>
             <span>Active Loan Balance</span>
@@ -117,7 +117,7 @@ export default function CreditHistory() {
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel loanlist-panel">
         <div className="txlist__head">
           <h2>{I.receipt} My Loan Applications &amp; Repayment Schedules</h2>
           <span className="muted">{apps.length} Total Records</span>

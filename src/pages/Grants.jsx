@@ -110,8 +110,8 @@ export default function Grants() {
   const isForm = view === 'individual' || view === 'corporate'
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc grants-page">
+      <div className="appbanner grants-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{view === 'corporate' ? I.building : view === 'individual' ? I.person : I.ribbon}</span>
           <div>
@@ -139,7 +139,7 @@ export default function Grants() {
       {notice && <div className="alert alert--success">{notice}</div>}
 
       {view === 'categories' && (
-        <div className="panel">
+        <div className="panel grant__category-panel">
           <h2 className="inv__heading">Select Application Category</h2>
           <div className="grant__cats">
             {CATEGORIES.map((c) => (

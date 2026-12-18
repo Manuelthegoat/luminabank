@@ -88,8 +88,8 @@ export default function ApplyCredit() {
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc apply-credit-page">
+      <div className="appbanner apply-credit-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{I.bank}</span>
           <div>
@@ -148,7 +148,7 @@ export default function ApplyCredit() {
       )}
 
       <div className="loan__grid">
-        <form className="panel loan__form" onSubmit={submit}>
+        <form className="panel loan__form apply-credit-page__form" onSubmit={submit}>
           <div className="loan__form-head">
             <h2>{I.doc} Loan Application Form</h2>
             <span className="loan__form-tag">{type.name}</span>

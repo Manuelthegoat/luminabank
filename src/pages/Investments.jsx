@@ -18,8 +18,8 @@ export default function Investments() {
   const earnedReturns = 0
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc investments-page">
+      <div className="appbanner investments-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{trendIcon}</span>
           <div>
@@ -29,7 +29,7 @@ export default function Investments() {
         </div>
       </div>
 
-      <div className="cardstats">
+      <div className="cardstats investments-page__stats">
         <div className="panel cardstat">
           <div>
             <span>Active Investments</span>
@@ -53,7 +53,7 @@ export default function Investments() {
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel investments-page__tiers">
         <h2 className="inv__heading">Available Investment Tiers</h2>
         <div className="inv__empty">
           <span className="inv__empty-icon">{trendIcon}</span>
