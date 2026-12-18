@@ -54,7 +54,7 @@ export default function FundAccount({ title = 'Fund Account', defaultDesc = 'Acc
     <div className="fund-page">
       <section className="fund-hero">
         <div className="fund-hero__title">
-          <Icon type="download" />
+          <Icon type="card" />
           <div><h1>{title === 'Fund Account' ? t('fund.title') : title}</h1><p>{t('fund.subtitle')}</p></div>
         </div>
         <div className="fund-hero__balance"><span>{t('fund.available')}</span><strong>{formatCurrency(balance)}</strong></div>
@@ -66,7 +66,10 @@ export default function FundAccount({ title = 'Fund Account', defaultDesc = 'Acc
           {gateways.map((name) => (
             <button key={name} type="button" role="radio" aria-checked={gateway === name} className={`fund-gateway ${gateway === name ? 'is-selected' : ''}`} onClick={() => { setGateway(name); setError('') }}>
               <span className="fund-gateway__icon"><Icon type="card" /></span>
-              <span className="fund-gateway__copy"><strong>{name === 'Pay with Wire' ? t('fund.wire') : name}</strong><small>{t('fund.speed')}</small></span>
+              <span className="fund-gateway__copy">
+                <strong>{name === 'Pay with Wire' ? 'Bank Transfer' : name}</strong>
+                <small>{name === 'Pay with Wire' ? 'bank to bank money transfer.' : t('fund.speed')}</small>
+              </span>
               <span className="fund-gateway__radio" />
             </button>
           ))}

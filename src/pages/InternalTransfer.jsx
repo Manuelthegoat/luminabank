@@ -112,8 +112,8 @@ export default function InternalTransfer() {
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc transfer-flow">
+      <div className="appbanner transfer-flow__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{swapIcon}</span>
           <div>
@@ -127,7 +127,7 @@ export default function InternalTransfer() {
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel transfer-flow__panel">
         <div className="wiz__steps">
           {STEPS.map((label, i) => {
             const n = i + 1

@@ -9,6 +9,12 @@ const wireIcon = (
     <path d="M3 9h18M7 14h4M7 17h2" />
   </svg>
 )
+const globeIcon = (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+  </svg>
+)
 
 const acctIcons = {
   checking: (
@@ -29,14 +35,17 @@ const acctIcons = {
   ),
 }
 
-const STEPS = ['From Account', 'Recipient Details', 'Amount & PIN']
+const BASE_STEPS = ['From Account', 'Recipient Details', 'Amount & PIN']
 
 export default function WireWizard({
   title,
   subtitle,
   recipientFields,
+  additionalRecipientFields = [],
   descBuilder,
-  submitLabel = 'Send Wire',
+  submitLabel = 'Review Transfer',
+  confirmLabel = 'Confirm Transfer',
+  globe = false,
   internal = false,
   numberField = 'account',
 }) {
@@ -55,6 +64,10 @@ export default function WireWizard({
   const [success, setSuccess] = useState('')
   const [recipient, setRecipient] = useState(null) // internal mode: { holderName, accountLabel }
   const [verifying, setVerifying] = useState(false)
+  const [reviewing, setReviewing] = useState(false)
+  const steps = additionalRecipientFields.length
+    ? ['From Account', 'Recipient Details', 'Bank Details', 'Amount & PIN']
+    : BASE_STEPS
 
   async function reload() {
     const data = await ensureSeedAccounts(user)
@@ -95,26 +108,44 @@ export default function WireWizard({
 
   function next() {
     setError('')
-    if (step === 2) {
+    if (step === 2 || (step === 3 && additionalRecipientFields.length > 0)) {
       if (internal) {
         if (!recipient) {
           setError('Verify the recipient account number first.')
           return
         }
       } else {
-        const missing = recipientFields.filter((f) => !f.optional && !fields[f.name]?.trim())
+        const fieldsForStep = step === 2 ? recipientFields : additionalRecipientFields
+        const missing = fieldsForStep.filter((f) => !f.optional && !fields[f.name]?.trim())
         if (missing.length) {
           setError(`Please fill in: ${missing.map((f) => f.label).join(', ')}.`)
           return
         }
       }
     }
-    setStep((s) => Math.min(3, s + 1))
+    setStep((s) => Math.min(steps.length, s + 1))
   }
 
   function back() {
     setError('')
+    if (reviewing) {
+      setReviewing(false)
+      return
+    }
     setStep((s) => Math.max(1, s - 1))
+  }
+
+  function openReview() {
+    setError('')
+    if (!Number.isFinite(Number(amount)) || Number(amount) < 250 || Number(amount) > 10000000) {
+      setError('Enter an amount between $250.00 and $10,000,000.00.')
+      return
+    }
+    if (!/^\d{4}$/.test(pin)) {
+      setError('Enter your 4-digit transaction PIN.')
+      return
+    }
+    setReviewing(true)
   }
 
   async function handleSubmit(e) {
@@ -134,6 +165,7 @@ export default function WireWizard({
         setSuccess(`${formatCurrency(amount)} sent to ${fields.beneficiary || 'recipient'} (demo).`)
       }
       setStep(1)
+      setReviewing(false)
       setFields({})
       setRecipient(null)
       setAmount('')
@@ -147,10 +179,10 @@ export default function WireWizard({
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc transfer-flow">
+      <div className="appbanner transfer-flow__banner">
         <div className="appbanner__title">
-          <span className="appbanner__icon">{wireIcon}</span>
+          <span className="appbanner__icon">{globe ? globeIcon : wireIcon}</span>
           <div>
             <h1>{title}</h1>
             <p>{subtitle}</p>
@@ -162,15 +194,15 @@ export default function WireWizard({
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel transfer-flow__panel">
         <div className="wiz__steps">
-          {STEPS.map((label, i) => {
+          {steps.map((label, i) => {
             const n = i + 1
             return (
               <div key={label} className={`wiz__step${step === n ? ' is-active' : ''}${step > n ? ' is-done' : ''}`}>
                 <span className="wiz__num">{step > n ? '✓' : n}</span>
                 <span className="wiz__label">{label}</span>
-                {i < STEPS.length - 1 && <span className="wiz__line" />}
+                {i < steps.length - 1 && <span className="wiz__line" />}
               </div>
             )
           })}
@@ -207,7 +239,6 @@ export default function WireWizard({
 
         {step === 2 && (
           <>
-            <p className="wiz__heading">RECIPIENT DETAILS</p>
             {internal ? (
               <div className="wiz__lookup">
                 <div className="dc__field">
@@ -270,29 +301,80 @@ export default function WireWizard({
           </>
         )}
 
-        {step === 3 && (
-          <form onSubmit={handleSubmit}>
-            <p className="wiz__heading">AMOUNT &amp; PIN</p>
+        {step === 3 && additionalRecipientFields.length > 0 && (
+          <>
             <div className="dc__grid">
-              <div className="dc__field">
-                <label>Amount</label>
-                <div className="dc__amount">
-                  <span>$</span>
-                  <input type="number" min="0.01" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" required />
+              {additionalRecipientFields.map((field) => (
+                <div className="dc__field" key={field.name}>
+                  <label>{field.label}{field.optional ? ' (Optional)' : ''}</label>
+                  <input
+                    type="text"
+                    value={fields[field.name] || ''}
+                    placeholder={field.placeholder}
+                    onChange={(e) => setFields((prev) => ({ ...prev, [field.name]: e.target.value }))}
+                  />
                 </div>
-              </div>
-              <div className="dc__field">
-                <label>Transaction PIN</label>
-                <input type="password" inputMode="numeric" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} placeholder="••••" required />
-              </div>
+              ))}
             </div>
             {error && <div className="alert alert--error">{error}</div>}
             <div className="wiz__nav">
               <button type="button" className="btn btn--ghost btn--lg" onClick={back}>← Back</button>
-              <button type="submit" className="btn btn--primary btn--lg" disabled={busy}>
-                {busy ? 'Sending…' : submitLabel}
-              </button>
+              <button type="button" className="btn btn--primary btn--lg" onClick={next}>Continue →</button>
             </div>
+          </>
+        )}
+
+        {step === steps.length && (
+          <form onSubmit={handleSubmit}>
+            {reviewing ? (
+              <>
+                <p className="wiz__heading">{globe ? 'REVIEW WIRE' : 'REVIEW TRANSFER'}</p>
+                <div className="wiz__summary">
+                  <span>From account</span>
+                  <strong>{selected?.name} · {maskAccount(selected?.account_number)}</strong>
+                  {[...recipientFields, ...additionalRecipientFields].map((field) => fields[field.name] && (
+                    <div className="wiz__review-row" key={field.name}><span>{field.label}</span><strong>{fields[field.name]}</strong></div>
+                  ))}
+                  {fields.note && <div className="wiz__review-row"><span>Note</span><strong>{fields.note}</strong></div>}
+                  <div className="wiz__review-row"><span>Transfer amount</span><strong>{formatCurrency(amount)}</strong></div>
+                </div>
+                {error && <div className="alert alert--error">{error}</div>}
+                <div className="wiz__nav">
+                  <button type="button" className="btn btn--ghost btn--lg" onClick={back}>← Back</button>
+                  <button type="submit" className="btn btn--primary btn--lg" disabled={busy}>
+                    {busy ? 'Sending…' : confirmLabel}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="dc__grid">
+                  <div className="dc__field">
+                    <label>Transfer Amount</label>
+                    <div className="dc__amount">
+                      <span>$</span>
+                      <input type="number" min="250" max="10000000" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" required />
+                    </div>
+                    <small className="wiz__amount-hint">ⓘ Limit: $250.00 - $10,000,000.00</small>
+                  </div>
+                  <div className="dc__field">
+                    <label>{globe ? 'Payment Reference / Note (Optional)' : 'Note / Description (Optional)'}</label>
+                    <input type="text" value={fields.note || ''} onChange={(e) => setFields((prev) => ({ ...prev, note: e.target.value }))} placeholder={globe ? 'Add wire transfer reference' : 'Add a reference note'} />
+                  </div>
+                  <div className="dc__field">
+                    <label>Transaction PIN</label>
+                    <input type="password" inputMode="numeric" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} placeholder="Enter PIN" required />
+                  </div>
+                </div>
+                {error && <div className="alert alert--error">{error}</div>}
+                <div className="wiz__nav">
+                  <button type="button" className="btn btn--ghost btn--lg" onClick={back}>← Back</button>
+                  <button type="button" className="btn btn--primary btn--lg" onClick={openReview}>
+                    {submitLabel} →
+                  </button>
+                </div>
+              </>
+            )}
           </form>
         )}
       </div>

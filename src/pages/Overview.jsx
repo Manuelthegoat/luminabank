@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { ensureSeedAccounts, getCachedAccounts, getTransactions } from '../lib/bank'
 import { formatCurrency, formatDate } from '../lib/format'
 import { getProfile } from '../lib/profile'
+import Logo from '../components/Logo'
 
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const I = {
@@ -87,6 +88,8 @@ export default function Overview() {
     const query = searchTerm.trim().toLowerCase()
     return !query || `${transaction.description || ''} ${transaction.accounts?.name || ''}`.toLowerCase().includes(query)
   })
+  const paymentActivity = tx.filter((transaction) => /(bill|payment|wire)/i.test(transaction.description || '')).slice(0, 6)
+  const transferActivity = tx.filter((transaction) => /transfer/i.test(transaction.description || '')).slice(0, 4)
 
   function exportRecentTransactions() {
     const rows = [
@@ -116,7 +119,7 @@ export default function Overview() {
         <div className="ov__banner-head">
           <div>
             <div className="ov__date">{today}</div>
-            <h1>Hi, {firstName} <span className="ov__status">ACTIVE</span></h1>
+            <h1>Hi, {firstName} <span className="ov__status" role="status" aria-label="Active" title="Active" /></h1>
           </div>
           <div className="ov__banner-tools">
             <button className="ov__hide" onClick={() => setHidden((h) => !h)}>
@@ -129,7 +132,6 @@ export default function Overview() {
         </div>
 
         <div className="ov__account-carousel">
-          <button className="ov__account-arrow" aria-label="Previous account" disabled={activeAccount === 0} onClick={() => moveAccount(-1)}>‹</button>
           <div className="ov__accounts" ref={accountsRef} onScroll={(e) => {
             const first = e.currentTarget.firstElementChild
             if (first) setActiveAccount(Math.round(e.currentTarget.scrollLeft / (first.getBoundingClientRect().width + 12)))
@@ -149,13 +151,16 @@ export default function Overview() {
               </div>
             ))}
           </div>
-          <button className="ov__account-arrow" aria-label="Next account" disabled={activeAccount >= accounts.length - 1} onClick={() => moveAccount(1)}>›</button>
         </div>
-        <div className="ov__account-dots" aria-label="Account position">
-          {accounts.map((account, index) => <button key={account.id} aria-label={`Show ${account.name}`} aria-current={activeAccount === index} onClick={() => {
-            accountsRef.current?.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
-            setActiveAccount(index)
-          }} />)}
+        <div className="ov__account-nav">
+          <button className="ov__account-arrow" aria-label="Previous account" disabled={activeAccount === 0} onClick={() => moveAccount(-1)}>‹</button>
+          <div className="ov__account-dots" aria-label="Account position">
+            {accounts.map((account, index) => <button key={account.id} aria-label={`Show ${account.name}`} aria-current={activeAccount === index} onClick={() => {
+              accountsRef.current?.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+              setActiveAccount(index)
+            }} />)}
+          </div>
+          <button className="ov__account-arrow" aria-label="Next account" disabled={activeAccount >= accounts.length - 1} onClick={() => moveAccount(1)}>›</button>
         </div>
 
         <div className="ov__actions">
@@ -213,8 +218,33 @@ export default function Overview() {
         </div>
 
         <div className="ov__side">
+          <div className="panel ov__payments">
+            <div className="panel__head">
+              <h2>Payments &amp; Bills</h2>
+              <Link to="/app/transactions" className="ov__side-more">See more</Link>
+            </div>
+            <div className="ov__payment-actions">
+              <Link to="/app/bill-pay">{I.bill}<span>Pay a bill</span></Link>
+              <Link to="/app/domestic-wire">{I.person}<span>Pay a person</span></Link>
+            </div>
+            {paymentActivity.length ? (
+              <div className="ov__activity-list">
+                {paymentActivity.map((item) => (
+                  <div className="ov__activity-row" key={item.id}>
+                    <span className="ov__activity-icon">{I.history}</span>
+                    <span className="ov__activity-copy">
+                      <strong>{item.description || 'Payment'}</strong>
+                      <small>{item.type === 'credit' ? 'Received' : 'Recorded'} · {formatDate(item.created_at)}</small>
+                    </span>
+                    <strong className={item.type === 'credit' ? 'amount amount--up' : 'amount amount--down'}>{item.type === 'credit' ? '+' : '-'}{formatCurrency(item.amount)}</strong>
+                  </div>
+                ))}
+              </div>
+            ) : <p className="ov__empty-note">No recent bill or payment activity.</p>}
+          </div>
+
           <div className="panel ov__quick">
-            <div className="ov__quick-brand"><strong>City</strong>BankGo</div>
+            <div className="ov__quick-brand"><Logo to="/app" className="ov__quick-logo" /></div>
             <div className="ov__quick-actions">
               <Link to="/app/cards">{I.card}<span>Cards</span></Link>
               <Link to="/app/support">{I.message}<span>Message</span></Link>
@@ -231,14 +261,42 @@ export default function Overview() {
           </div>
 
           <div className="panel">
-            <div className="panel__head"><h2>Messages &amp; Alerts</h2></div>
-            <div className="ov__alert">
-              <span className="ov__alert-icon">{I.message}</span>
-              <div>
-                <div className="ov__alert-title">Account Statement Ready</div>
-                <div className="txlist__meta">Today</div>
+            <div className="panel__head"><h2>Messages &amp; Alerts</h2><Link to="/app/support" className="ov__alert-more">{I.message}</Link></div>
+            <div className="ov__alert-list">
+              <div className="ov__alert">
+                <span className="ov__alert-icon">{I.message}</span>
+                <div>
+                  <div className="ov__alert-title">Account Statement Ready</div>
+                  <div className="txlist__meta">Your latest monthly statement is now available.</div>
+                </div>
+                <small>Today</small>
+              </div>
+              <div className="ov__alert ov__alert--security">
+                <span className="ov__alert-icon">{I.info}</span>
+                <div>
+                  <div className="ov__alert-title">Security Reminder</div>
+                  <div className="txlist__meta">Never share your 2FA code or account PIN with anyone.</div>
+                </div>
+                <small>Nov 20</small>
               </div>
             </div>
+          </div>
+
+          <div className="panel ov__transfers">
+            <div className="panel__head"><h2>Transfers Overview</h2><Link to="/app/transactions" className="ov__side-more">See more</Link></div>
+            {transferActivity.length ? (
+              <div className="ov__activity-list">
+                {transferActivity.map((item) => (
+                  <div className="ov__activity-row" key={item.id}>
+                    <span className="ov__activity-copy">
+                      <strong>{item.description}</strong>
+                      <small>{item.accounts?.name || 'Account'} · {formatDate(item.created_at)}</small>
+                    </span>
+                    <strong className={item.type === 'credit' ? 'amount amount--up' : 'amount amount--down'}>{item.type === 'credit' ? '+' : '-'}{formatCurrency(item.amount)}</strong>
+                  </div>
+                ))}
+              </div>
+            ) : <p className="ov__empty-note">Your recent transfers will appear here.</p>}
           </div>
         </div>
       </div>

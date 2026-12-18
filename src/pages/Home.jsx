@@ -209,9 +209,9 @@ export default function Home() {
               <h2>{s.title}</h2>
               <p>{s.text}</p>
               <div className="split__links">
-                {s.links.map((l, i) => (
+                {s.links.map((l) => (
                   <span key={l.label} className="split__link-wrap">
-                    {i > 0 && <span className="split__dot" aria-hidden="true">•</span>}
+                    <span className="split__dot" aria-hidden="true">•</span>
                     <Link to={l.to} className="arrow-link">
                       {l.label} {arrowIcon}
                     </Link>

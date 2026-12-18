@@ -108,13 +108,16 @@ export default function App() {
           path="domestic-wire"
           element={
             <WireWizard
-              title="Domestic Transfer"
-              subtitle="Send funds to another Lumina Bank account by account number"
-              submitLabel="Send Transfer"
-              internal
-              numberField="account"
-              recipientFields={[]}
-              descBuilder={(v) => (v.note?.trim() ? `Domestic transfer — ${v.note.trim()}` : 'Domestic transfer')}
+              title="Domestic Wire Transfer"
+              subtitle="Send funds directly to any local domestic bank account"
+              submitLabel="Review Transfer"
+              recipientFields={[
+                { name: 'bankName', label: 'Bank Name', placeholder: 'e.g. Chase Bank, Wells Fargo' },
+                { name: 'beneficiary', label: 'Recipient Account Holder Name', placeholder: 'Enter full legal name' },
+                { name: 'account', label: 'Account Number', placeholder: '0001234567' },
+                { name: 'routing', label: 'Routing / ABA Number', placeholder: '021000021' },
+              ]}
+              descBuilder={(v) => `Domestic wire to ${v.beneficiary || 'recipient'} at ${v.bankName || 'bank'}${v.note?.trim() ? ` — ${v.note.trim()}` : ''}`}
             />
           }
         />
@@ -122,17 +125,23 @@ export default function App() {
           path="wire"
           element={
             <WireWizard
-              title="Wire Transfer"
-              subtitle="Send an international wire to a beneficiary abroad"
-              submitLabel="Send Wire"
+              title="International Wire Transfer"
+              subtitle="Send funds securely to accounts worldwide via SWIFT network"
+              submitLabel="Review Wire"
+              confirmLabel="Confirm Wire"
+              globe
               recipientFields={[
-                { name: 'beneficiary', label: 'Beneficiary Name', placeholder: 'Jane Doe' },
-                { name: 'bankName', label: 'Beneficiary Bank', placeholder: 'Example Bank' },
-                { name: 'swift', label: 'SWIFT / BIC', placeholder: 'EXAMPLEXXX' },
-                { name: 'iban', label: 'IBAN / Account', placeholder: 'XX00 0000 0000' },
-                { name: 'country', label: 'Country', placeholder: 'United Kingdom' },
+                { name: 'beneficiary', label: 'Beneficiary Legal Name', placeholder: 'Enter full legal name of recipient' },
+                { name: 'iban', label: 'Account Number / IBAN', placeholder: 'IBAN or account number' },
+                { name: 'country', label: 'Destination Country', placeholder: 'e.g. United Kingdom, Germany' },
               ]}
-              descBuilder={(v) => `International wire to ${v.beneficiary || 'recipient'} (${v.country || ''})`}
+              additionalRecipientFields={[
+                { name: 'bankName', label: 'International Bank Name', placeholder: 'e.g. Barclays, HSBC, Deutsche Bank' },
+                { name: 'bankAddress', label: 'Bank Address', placeholder: 'City, Street or Branch Location' },
+                { name: 'swift', label: 'SWIFT / BIC Code', placeholder: 'e.g. BARCGB22' },
+                { name: 'routing', label: 'Routing / Sort Code', placeholder: 'Sort code or routing', optional: true },
+              ]}
+              descBuilder={(v) => `International wire to ${v.beneficiary || 'recipient'} at ${v.bankName || 'bank'} (${v.country || ''})${v.note?.trim() ? ` — ${v.note.trim()}` : ''}`}
             />
           }
         />

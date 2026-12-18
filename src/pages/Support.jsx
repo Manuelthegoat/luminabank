@@ -95,8 +95,8 @@ export default function Support() {
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc support-page">
+      <div className="appbanner support-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{I.headset}</span>
           <div>
@@ -107,12 +107,12 @@ export default function Support() {
         {view === 'new' ? (
           <button type="button" className="btn btn--ghost-light" onClick={() => setView('list')}>{I.back} Back</button>
         ) : (
-          <button type="button" className="btn btn--ghost-light" onClick={() => { setView('new'); setError('') }}>+ New Ticket</button>
+          <button type="button" className="btn btn--ghost-light support-page__new" onClick={() => { setView('new'); setError('') }}><span aria-hidden="true">+</span><span>New Ticket</span></button>
         )}
       </div>
 
       {view === 'new' && (
-        <div className="panel">
+        <div className="panel support-page__panel">
           <form className="loan__form" onSubmit={submitNew}>
             <div className="dc__grid">
               <div className="dc__field">
@@ -145,7 +145,7 @@ export default function Support() {
       )}
 
       {view === 'detail' && active && (
-        <div className="panel">
+        <div className="panel support-page__panel">
           <div className="loan__form-head">
             <h2 className="inv__heading" style={{ margin: 0 }}>{active.subject}</h2>
             <button type="button" className="btn btn--ghost" onClick={() => setView('list')}>← Back</button>
@@ -180,7 +180,7 @@ export default function Support() {
       )}
 
       {view === 'list' && (
-        <div className="panel">
+        <div className="panel support-page__panel">
           <h2 className="inv__heading">My Inquiries</h2>
           {loading ? (
             <p className="muted" style={{ padding: '14px 0' }}>Loading tickets…</p>
