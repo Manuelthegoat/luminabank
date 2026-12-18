@@ -125,13 +125,13 @@ export default function Statements() {
   if (error) return <div className="alert alert--error">{error}</div>
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc statements-page">
+      <div className="appbanner statements-banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{fileIcon}</span>
           <div>
-            <h1>Official Account Statement</h1>
-            <p>Generate, preview, and download official certified PDF statements</p>
+            <h1>Account Statements</h1>
+            <p>View, preview, and download your account statements</p>
           </div>
         </div>
         <div className="appbanner__right">
@@ -140,7 +140,7 @@ export default function Statements() {
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel statements-panel">
         <div className="dc__grid">
           <div className="dc__field">
             <label>Select Account</label>

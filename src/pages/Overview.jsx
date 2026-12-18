@@ -249,7 +249,7 @@ export default function Overview() {
             <div className="ov__quick-actions">
               <Link to="/app/cards">{I.card}<span>Cards</span></Link>
               <Link to="/app/support">{I.message}<span>Message</span></Link>
-              <Link to="/app/statements">{I.info}<span>Info</span></Link>
+              <Link to="/app/profile">{I.info}<span>Info</span></Link>
             </div>
           </div>
 

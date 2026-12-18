@@ -100,8 +100,8 @@ export default function Cards() {
   if (!card) return <div className="alert alert--error">{error || 'Could not load your card.'}</div>
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc cards-page">
+      <div className="appbanner cards-page__banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{walletIcon}</span>
           <div>
@@ -112,7 +112,7 @@ export default function Cards() {
         <button type="button" className="btn btn--ghost-light" onClick={() => navigate('/app/cards/apply')}>+ Apply for Card</button>
       </div>
 
-      <div className="cardstats">
+      <div className="cardstats cards-page__stats">
         <div className="panel cardstat">
           <div>
             <span>Total Card Balance</span>
@@ -136,7 +136,7 @@ export default function Cards() {
         </div>
       </div>
 
-      <div className="panel vcard-panel">
+      <div className="panel vcard-panel cards-page__panel">
         <div className={`vcard${frozen ? ' is-frozen' : ''}`}>
           <div className="vcard__top">
             <span className="vcard__brand">STANDARD VISA</span>

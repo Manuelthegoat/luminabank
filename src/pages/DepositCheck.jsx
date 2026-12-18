@@ -89,8 +89,8 @@ export default function DepositCheck() {
   }
 
   return (
-    <div className="dc">
-      <div className="appbanner">
+    <div className="dc check-deposit-page">
+      <div className="appbanner check-deposit-banner">
         <div className="appbanner__title">
           <span className="appbanner__icon">{scan}</span>
           <div>
@@ -104,7 +104,7 @@ export default function DepositCheck() {
         </div>
       </div>
 
-      <div className="panel">
+      <div className="panel check-deposit-panel">
         <form onSubmit={handleSubmit} className="dc__form">
           <div className="dc__grid">
             <div className="dc__field">
