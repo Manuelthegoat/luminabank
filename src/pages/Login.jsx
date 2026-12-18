@@ -47,7 +47,7 @@ export default function Login() {
   const notAvailable = () => setInfo('Biometric / PIN sign-in is available on the mobile app.')
 
   return (
-    <div className="authx">
+    <div className="authx authx--login">
       <div className="authx__logo"><Logo variant="light" /></div>
 
       <div className="authx__card">

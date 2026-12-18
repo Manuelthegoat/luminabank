@@ -77,7 +77,7 @@ export default function Signup() {
   }
 
   return (
-    <div className="authx">
+    <div className="authx authx--signup">
       <div className="authx__logo"><Logo variant="light" /></div>
 
       <div className="authx__card authx__card--wide">
