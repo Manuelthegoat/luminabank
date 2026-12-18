@@ -253,6 +253,10 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
 .split__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; }
 .split__link-wrap { display: inline-flex; align-items: center; gap: 14px; }
 .split__dot { color: var(--muted); }
+.split--business { padding: 120px 0; background: #fafafa; }
+.split--business .container { width: min(1520px, 88%); max-width: none; }
+.split--business .split__inner { grid-template-columns: 1fr 1fr; gap: 80px; }
+.split--business .split__media img { height: 320px; object-fit: cover; border-radius: 10px; }
 .arrow-link svg { stroke: currentColor; }
 
 /* ---------- Awards band ---------- */
@@ -659,6 +663,9 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.4em; color: var(--ink); }
   .mobile-banking__inner { grid-template-columns: 1fr; gap: 32px; }
   .mobile-banking__media { order: -1; }
   .split__inner { grid-template-columns: 1fr; gap: 32px; }
+  .split--business .split__inner { grid-template-columns: 1fr; gap: 32px; }
+  .split--business .split__media { order: -1; }
+  .split--business { padding: 72px 0; }
   .split__media { order: -1; }
   .awards__inner { grid-template-columns: 1fr; gap: 28px; }
   .mkt__split { grid-template-columns: 1fr; gap: 28px; }

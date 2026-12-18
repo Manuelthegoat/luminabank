@@ -202,8 +202,8 @@ export default function Home() {
         </div>
       </section>
 
-      {splits.map((s) => (
-        <section key={s.title} className={`split ${s.mediaLeft ? 'split--media-left' : ''}`}>
+      {splits.map((s, index) => (
+        <section key={s.title} className={`split ${s.mediaLeft ? 'split--media-left' : ''} ${index === 0 ? 'split--business' : ''}`}>
           <div className="container split__inner">
             <div className="split__copy">
               <h2>{s.title}</h2>
